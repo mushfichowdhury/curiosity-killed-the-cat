@@ -30,7 +30,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 .go:active,.act button:active{transform:translateY(2px)}
 
 #home h1{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 18px 0;font:900 1px/1 Lond,Impact,sans-serif}
-#home h1 span{display:block;font-size:var(--s);line-height:.84;white-space:nowrap}
+#home h1 svg{flex:none;font-weight:900;font-family:Lond,Impact,sans-serif;fill:var(--k)}
 #home .body{padding:6px 20px calc(18px + env(safe-area-inset-bottom))}
 #home p{font-size:19px;line-height:1.26;margin-bottom:9px;text-wrap:pretty}
 #home p b,#msg b{color:var(--y);font-weight:750}
@@ -104,7 +104,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 <body>
 <main id="app">
 <section id="home">
-  <h1 aria-label="Curiosity killed the cat"><span>Curiosity</span><span>killed</span><span>the cat</span></h1>
+  <h1 aria-label="Curiosity killed the cat"></h1>
   <p class="sr">How to play: clues never name anyone. Work out what each clue means, tap the two things that go together, and they are tied with yarn. Tie a suspect, a weapon and a place, then accuse them.</p>
   <div id="dclue" aria-hidden="true"></div>
   <div class="cat" id="hc"></div>
@@ -290,10 +290,11 @@ async function demo(){
     cap('Who, what and where. Got him!');catSvg($('#hc'),{mood:'happy'});
     await zz(3000)}}
 function home(){catSvg($('#hc'),{mood:'wide'});
-  // every title line is set as wide as the screen; use whichever line break fills it best in the height there is
-  const h=$('#home h1'),w=h.clientWidth-36,H=h.clientHeight-16,wide=(l,x)=>{h.innerHTML=l.map(t=>`<span>${t}</span>`).join('');return[...h.children].map(e=>{e.style.setProperty('--s','100px');e.style.position='absolute';const r=e.getBoundingClientRect().width;e.style.position='';return w/r*100})};
-  const best=[['Curiosity','killed','the cat'],['Curiosity','killed the cat']].map(l=>{const sz=wide(l);return{l,sz,z:Math.min(1,H/sz.reduce((a,b)=>a+b*.84,0))}}).reduce((a,b)=>b.z>a.z+.02?b:a);
-  h.innerHTML=best.l.map((t,i)=>`<span style="--s:${best.sz[i]*best.z}px">${t}</span>`).join('');demo()}
+  // the clue strip only takes the room its longest demo clue needs; the title gets the rest
+  const dc=$('#dclue');dc.style.minHeight='0';dc.style.minHeight=Math.max(...DEMO.steps.map(x=>{dc.innerHTML=`<span>${x.t}</span>`;return dc.offsetHeight}))+'px';dc.innerHTML='';
+  // KILLED always runs the full width; the other two lines share the height that is left
+  const h=$('#home h1'),w=h.clientWidth-36,H=h.clientHeight-22,K1=w/2.584,f=Math.max(24,Math.min(w*.25,(H-K1*.74-12)/1.69)),b1=f*.74,b2=b1+f*.19+4+K1*.72,b3=b2+8+f*.74;
+  h.innerHTML=`<svg width="${w}" height="${b3+2}" viewBox="0 0 ${w} ${b3+2}" aria-hidden="true"><text x="${-f*.01}" y="${b1}" font-size="${f}">Curiosity</text><text x="${-K1*.02}" y="${b2}" font-size="${K1}">KILLED</text><text x="${w}" y="${b3}" font-size="${f}" text-anchor="end">the cat</text></svg>`;demo()}
 $('#board').onclick=e=>{const b=e.target.closest('.chip');if(b)tap(+b.dataset.c,+b.dataset.i)};
 $('#clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;crossed.has(i)?crossed.delete(i):crossed.add(i);b.classList.toggle('x',crossed.has(i));b.setAttribute('aria-pressed',crossed.has(i))};
 $('#side').onclick=side;$('#main').onclick=main;$('#start').onclick=()=>start(0);
