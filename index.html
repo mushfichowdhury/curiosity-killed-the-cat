@@ -36,6 +36,17 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #home p b,#msg b{color:var(--y);font-weight:750}
 #home .go{margin-top:15px}
 
+#dclue{margin:10px 14px 4px;background:#fff;padding:9px 13px 10px;font-size:19px;line-height:1.2;font-weight:550;min-height:calc(2.4em + 19px);display:flex;align-items:center;transform:rotate(-.4deg);transition:opacity .25s;flex:none}
+#dclue mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 transparent;transition:box-shadow .25s}
+#dclue mark.on{box-shadow:inset 0 -.62em 0 var(--y)}
+#dmsg{min-height:36px;display:grid;place-items:center;text-align:center;font:900 23px/1 Lond,Impact,sans-serif;color:var(--y)}
+#demo{position:relative;height:108px;margin:2px -10px 12px;--h:48px}
+#demo svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#demo .chip.glow{box-shadow:0 0 0 3px var(--y)}
+#paw{position:absolute;left:0;top:0;width:44px;height:44px;z-index:4;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0}
+#paw svg{width:100%;height:100%;transition:transform .13s;filter:drop-shadow(0 0 0 #000)}
+#paw.press svg{transform:scale(.74)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #top{display:flex;align-items:center;gap:10px;padding:10px 14px 0;font:400 20px/1 Lond,Impact,sans-serif;flex:none}
 #lives,#nine{display:flex;gap:2px}
 #lives{margin-left:auto}#lives svg{width:21px;height:21px}
@@ -96,7 +107,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 @media(max-width:370px){#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
 @media(max-width:350px){.chip{font-size:17px}.two .go{font-size:21px}.act button{font-size:20px}}
 @media(max-height:720px){#app{--ch:84px}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
-@media(max-height:620px){#app{--ch:46px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#home,#end{--ch:72px}#end p{margin:4px 0 10px}}
+@media(max-height:620px){#app{--ch:46px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:58px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
 @media(min-height:820px){#app{--ch:138px}#clues button{font-size:calc(20px*var(--q,1));padding:10px 14px 11px}#clues{gap:7px}}
 </style>
 </head>
@@ -104,11 +115,13 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 <main id="app">
 <section id="home">
   <h1 aria-label="Curiosity killed the cat"><span>Curiosity</span><span>killed</span><span>the cat</span></h1>
+  <p class="sr">How to play: clues never name anyone. Work out what each clue means, tap the two things that go together, and they are tied with yarn. Tie a suspect, a weapon and a place, then accuse them.</p>
+  <div id="dclue" aria-hidden="true"></div>
   <div class="cat" id="hc"></div>
   <div class="body">
-    <p>Someone took one of Sirius’s nine lives. Work out <b>who, with what and where.</b></p>
-    <p>The clues never name anyone. Figure out who each one means, then <b>tie things together with yarn.</b></p>
-    <p>Be quick. He’s losing lives as you think, and <b>each one left is worth 100 points.</b></p>
+    <div id="dmsg" aria-hidden="true"></div>
+    <div id="demo" aria-hidden="true"></div>
+    <p>Work out <b>who killed Sirius, with what and where.</b> Be quick: every life he keeps is worth 100 points.</p>
     <button class="go" id="start">Open case 1</button>
   </div>
 </section>
@@ -264,8 +277,41 @@ function render(){
     try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
     b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent='Copy my score',1600)};
   $('#next').onclick=()=>start((k+1)%CASES.length)}
+/* The start-screen demo plays the real move: read a clue, work out what it means, tie the two together.
+   It uses its own little case, so it never gives anything away. */
+const DEMO={col:[['Robin Hood','Mozart'],['Snowball','Banana'],['The Sahara','London']],
+ steps:[{t:'<mark>The weapon that melts</mark> was in <mark>the city with Big Ben.</mark>',a:[1,'Snowball','What melts? The snowball.'],b:[2,'London','Big Ben is in London.']},
+        {t:'<mark>The composer</mark> had <mark>the weapon that melts.</mark>',a:[0,'Mozart','The composer is Mozart.'],b:[1,'Snowball','And the snowball again.']}]};
+let demoRun=0;
+async function demo(){
+  const me=++demoRun,box=$('#demo'),alive=()=>me===demoRun&&phase==='home',zz=ms=>new Promise(f=>setTimeout(f,ms)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cap=t=>$('#dmsg').textContent=t;
+  while(alive()){
+    let ord=DEMO.col.map(c=>[...c]),tied={},lines=[];
+    box.innerHTML='<svg class="ln"></svg>'+DEMO.col.map((c,x)=>c.map(n=>`<div class="chip" data-n="${n}" data-c="${x}">${n}</div>`).join('')).join('')+`<div id="paw"><svg viewBox="0 0 44 44"><g fill="#fff" stroke="#15110d" stroke-width="2.5"><ellipse cx="9" cy="19" rx="5" ry="6.5" transform="rotate(-24 9 19)"/><ellipse cx="17.5" cy="10.5" rx="5" ry="7"/><ellipse cx="27.5" cy="10.5" rx="5" ry="7"/><ellipse cx="36" cy="19" rx="5" ry="6.5" transform="rotate(24 36 19)"/><path d="M22.5 20C31 20 37 29 34 35.500C31.500 41 27 38.500 22.500 38.500S13.500 41 11 35.500C8 29 14 20 22.500 20Z"/></g></svg></div>`;
+    const W=box.clientWidth,cw=(W-40)/3,H=box.clientHeight/2,ch=parseFloat(getComputedStyle(box.querySelector('.chip')).height),X=c=>c*(cw+20),el=n=>box.querySelector(`[data-n="${n}"]`),row=(c,n)=>ord[c].indexOf(n),paw=$('#paw');
+    const lay=()=>{box.querySelectorAll('.chip').forEach(e=>{const c=+e.dataset.c,n=e.dataset.n;e.style.transform=`translate(${X(c)}px,${row(c,n)*H}px)`;e.style.setProperty('--c','#ff5a41');e.classList.toggle('t',!!tied[n])});
+      box.querySelector('.ln').innerHTML=lines.map(([c,n],i)=>{const y=row(c,n)*H+ch/2,a=X(c)+cw-3,b=X(c+1)+3;return `<path class="yarn${i===lines.length-1?' new':''}" pathLength="1" d="M${a} ${y}Q${(a+b)/2} ${y+9} ${b} ${y}" stroke="#ff5a41"/>`}).join('')};
+    const to=(c,n)=>{paw.style.opacity=1;paw.style.transform=`translate(${X(c)+cw*.68}px,${row(c,n)*H+ch*.5}px)`};
+    const press=async n=>{paw.className='press';await zz(130);el(n).classList.add('on');paw.className=''};
+    const join=(s)=>{const[c1,n1]=s.a,[c2,n2]=s.b,keep=tied[n2]?row(c2,n2):tied[n1]?row(c1,n1):row(c1,n1);
+      [[c1,n1],[c2,n2]].forEach(([c,n])=>{const o=ord[c],at=o.indexOf(n);[o[at],o[keep]]=[o[keep],o[at]];tied[n]=1});lines.push([Math.min(c1,c2),c1<c2?n1:n2]);box.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));lay()};
+    lay();paw.style.transition='none';paw.style.transform=`translate(${W*.45}px,${H*2+4}px)`;void paw.offsetWidth;paw.style.transition='';
+    catSvg($('#hc'),{mood:'wide'});
+    if(calm){DEMO.steps.forEach(join);$('#dclue').innerHTML=`<span>${DEMO.steps[0].t}</span>`;cap('Snowball and London go together.');return}
+    for(const s of DEMO.steps){
+      $('#dclue').style.opacity=0;await zz(220);if(!alive())return;
+      $('#dclue').innerHTML=`<span>${s.t}</span>`;$('#dclue').style.opacity=1;cap('Clues never name anyone.');if(s!==DEMO.steps[0])cap('Next clue.');
+      await zz(1500);if(!alive())return;
+      for(const[k,[c,n,say]]of[s.a,s.b].entries()){
+        $('#dclue').querySelectorAll('mark').forEach((m,i)=>m.classList.toggle('on',i===k));cap(say);el(n).classList.add('glow');to(c,n);
+        await zz(1350);if(!alive())return;await press(n);await zz(420);el(n).classList.remove('glow');if(!alive())return}
+      join(s);paw.style.opacity=0;cap('Tied together!');$('#dclue').querySelectorAll('mark').forEach(m=>m.classList.remove('on'));
+      await zz(1500);if(!alive())return}
+    paw.style.opacity=0;cap('Who, what and where. Got him!');catSvg($('#hc'),{mood:'happy'});
+    await zz(3000)}}
 function home(){catSvg($('#hc'),{mood:'wide'});const h=$('#home h1'),w=h.clientWidth-36,sp=[...h.children],H=h.clientHeight-16;
-  const ws=sp.map(s=>{s.style.setProperty('--s','100px');s.style.position='absolute';const x=s.getBoundingClientRect().width;s.style.position='';return x}),sz=ws.map(x=>w/x*100),z=Math.min(1,H/sz.reduce((a,b)=>a+b*.84,0));sp.forEach((s,i)=>s.style.setProperty('--s',sz[i]*z+'px'))}
+  const ws=sp.map(s=>{s.style.setProperty('--s','100px');s.style.position='absolute';const x=s.getBoundingClientRect().width;s.style.position='';return x}),sz=ws.map(x=>w/x*100),z=Math.min(1,H/sz.reduce((a,b)=>a+b*.84,0));sp.forEach((s,i)=>s.style.setProperty('--s',sz[i]*z+'px'));demo()}
 $('#board').onclick=e=>{const b=e.target.closest('.chip');if(b)tap(+b.dataset.c,+b.dataset.i)};
 $('#clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;crossed.has(i)?crossed.delete(i):crossed.add(i);b.classList.toggle('x',crossed.has(i));b.setAttribute('aria-pressed',crossed.has(i))};
 $('#side').onclick=side;$('#hint').onclick=askHint;$('#main').onclick=main;$('#start').onclick=()=>start(0);
