@@ -14,7 +14,7 @@ The game is trying out the title "Who Killed Sirius the Cat?". The title art, br
 
 - [ ] The first line of the shared score, which still says "Curiosity Killed the Cat, case 7"
 - [ ] The heading in `README.md`
-- [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and sharing) and in `README.md`.
+- [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and saving scores) and in `README.md`.
 - [ ] The Supabase project name (only visible to us)
 
 Leave the `cktc-` names in the code alone. They're where players' progress is saved, so changing them would wipe it.

@@ -359,7 +359,7 @@ function win(){clock();shown=lives();prize=null;phase='end';firsts=store.get();i
 // after a case: today's, if it's still waiting, or your results, or more past cases
 const solved=i=>firsts[i]!=null,waiting=()=>daily()>=0&&!solved(daily());
 const onward=()=>isDrill(k)?k-DRILL+1<PRACTICE.length?['Next one',()=>ready(k+1,drills)]:['Practice',()=>drills()]:k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>ready(daily(),()=>{phase='end';render()})]:['Past cases',()=>past()];
-const LINK='https://mushfichowdhury.github.io/curiosity-killed-the-cat/',touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
+const touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
 // phones get their own share menu; everything else copies
 async function send(b,text){
   if(touch)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
@@ -367,7 +367,7 @@ async function send(b,text){
   const was=b.dataset.t??=b.textContent;b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent=was,1600)}
 // what gets shared: the time first, and how it compares only when that's worth showing off
 const boast=cmp=>/^Faster|astest/.test(cmp||'')?cmp:'',headline=f=>f.t!=null?`Solved in ${mmss(f.t)}`:left(f.l);
-const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${headline(f)}${f.t!=null?` (${titleFor(f)[1]})`:''}\n${boast(cmp)?boast(cmp)+'\n':''}${LINK}`};
+const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${headline(f)}${f.t!=null?` (${titleFor(f)[1]})`:''}${boast(cmp)?'\n'+boast(cmp):''}`};
 function render(){
   const f=firsts[k],c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/),E=$('#end'),[word,go]=onward();show('end');
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
