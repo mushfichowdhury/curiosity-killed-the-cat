@@ -64,8 +64,12 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 .chip.dim{opacity:.3}
 .chip.pulse{animation:pulse .8s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 0 4px #fff}}
-.act{display:grid;grid-template-columns:1fr 1.9fr;gap:6px;margin-top:4px}
+.act{display:grid;grid-template-columns:1fr 1.9fr;gap:6px;margin-top:10px}
 .act button{min-height:52px;border-radius:3px;font:900 23px/1 Lond,Impact,sans-serif;text-align:center}
+#hint{position:absolute;right:10px;bottom:calc(100% + 8px);min-width:84px;min-height:44px;padding:0 12px;box-shadow:0 0 0 4px var(--y);background:var(--k);color:#fff;border-radius:3px;font:900 21px/1 Lond,Impact,sans-serif;text-align:center}
+#hint small{display:block;font:600 14px/1.1 Sofia,sans-serif;margin-top:2px}
+#hint.arm{background:var(--r)}
+.act.solo{grid-template-columns:1fr}
 .act small{display:block;font:600 14px/1.1 Sofia,sans-serif;margin-top:2px}
 #side{background:var(--k2);color:#fff}
 #main{background:var(--y);color:var(--k)}
@@ -113,6 +117,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div id="clues"></div>
   <div class="cat" id="pc"></div>
   <div class="body" id="kb">
+    <button id="hint"></button>
     <div id="msg" aria-live="polite"></div>
     <div id="board"></div>
     <div class="act"><button id="side"></button><button id="main"></button></div>
@@ -192,10 +197,12 @@ function board(){
 function say(h){$('#msg').innerHTML=`<span>${h}</span>`}
 function clues(){$('#clues').innerHTML=K_().c.map((c,i)=>`<button data-i="${i}" aria-pressed="${crossed.has(i)}" class="${i===K_().c.length-1?'end ':''}${crossed.has(i)?'x':''}">${known.has(i)?`<b>${c[1]}</b>`:c[0]}</button>`).join('');squeeze()}
 function squeeze(){const e=$('#clues'),b=[...e.children],c=getComputedStyle(e),room=e.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);let q=1;const need=()=>b.reduce((a,p)=>a+p.offsetHeight,0)+(b.length-1)*parseFloat(c.gap);e.style.setProperty('--q',q);while(need()>room&&parseFloat(getComputedStyle(b[0]).fontSize)>13.7){q-=.02;e.style.setProperty('--q',q)}}
-function act(){const s=$('#side'),m=$('#main');m.className='';m.disabled=false;
+let arming=0;function disarm(){clearTimeout(arming);arming=0;$('#hint').className='';$('#hint').innerHTML='Hint<small>−50 points</small>'}
+function askHint(){if(phase!=='play'||mode!=='tie')return;if(arming){disarm();return hint()}$('#hint').className='arm';$('#hint').innerHTML='Sure?<small>Tap again</small>';arming=setTimeout(disarm,3000)}
+function act(){const s=$('#side'),m=$('#main'),loose=mode==='tie'&&!(sel&&of(sel.c,sel.i));m.className='';m.disabled=false;disarm();$('#hint').hidden=mode!=='tie';s.hidden=loose;$('.act').classList.toggle('solo',loose);
   if(mode==='confirm'){s.innerHTML='Back';m.textContent='Accuse';m.className='red'}
   else if(mode==='pick'){s.innerHTML='Back';m.textContent='Tap the guilty row';m.disabled=true}
-  else{s.innerHTML=sel&&of(sel.c,sel.i)?'Cut loose':'Hint<small>costs 50 points</small>';const f=full().length;m.disabled=!f;m.textContent=f?'I know who did it':'Tie up a full row first'}}
+  else{s.innerHTML='Cut loose';const f=full().length;m.disabled=!f;m.textContent=f?'I know who did it':'Tie up a full row first'}}
 function look(mood){catSvg($('#pc'),{mood,lost:9-shown});if(!mood){const p=sel?[(sel.c-1)*9,9]:null;if(p)$('#pc').querySelectorAll('.pup').forEach(e=>e.style.transform=`translate(${p[0]}px,${p[1]}px)`)}}
 function draw(){board();act();squeeze();look()}
 function tie(a,b){ // join two chips and whatever they were already tied to; the pair just tapped always wins
@@ -229,8 +236,7 @@ function main(){
   const f=full();sel=null;if(f.length===1)return confirm_(f[0]);mode='pick';say('Which row killed the cat?');draw()}
 function side(){
   if(mode!=='tie'){back();return draw()}
-  if(sel&&of(sel.c,sel.i)){const g=of(sel.c,sel.i);say(`<b>${label(sel.c,sel.i)}</b> is loose again.`);g[sel.c]=null;if(size(g)<2)groups=groups.filter(x=>x!==g);sel=null;return draw()}
-  hint()}
+  if(sel&&of(sel.c,sel.i)){const g=of(sel.c,sel.i);say(`<b>${label(sel.c,sel.i)}</b> is loose again.`);g[sel.c]=null;if(size(g)<2)groups=groups.filter(x=>x!==g);sel=null;return draw()}}
 function hint(){ // first explain a clue; once every clue is explained, tie one correct pair
   const c=K_(),i=c.c.findIndex((_,j)=>!known.has(j)&&!crossed.has(j)),j=i<0?c.c.findIndex((_,x)=>!known.has(x)):i;sel=null;
   if(j>=0){known.add(j);say('That clue now says what it means.');clues()}
@@ -262,7 +268,7 @@ function home(){catSvg($('#hc'),{mood:'wide'});const h=$('#home h1'),w=h.clientW
   const ws=sp.map(s=>{s.style.setProperty('--s','100px');s.style.position='absolute';const x=s.getBoundingClientRect().width;s.style.position='';return x}),sz=ws.map(x=>w/x*100),z=Math.min(1,H/sz.reduce((a,b)=>a+b*.84,0));sp.forEach((s,i)=>s.style.setProperty('--s',sz[i]*z+'px'))}
 $('#board').onclick=e=>{const b=e.target.closest('.chip');if(b)tap(+b.dataset.c,+b.dataset.i)};
 $('#clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;crossed.has(i)?crossed.delete(i):crossed.add(i);b.classList.toggle('x',crossed.has(i));b.setAttribute('aria-pressed',crossed.has(i))};
-$('#side').onclick=side;$('#main').onclick=main;$('#start').onclick=()=>start(0);
+$('#side').onclick=side;$('#hint').onclick=askHint;$('#main').onclick=main;$('#start').onclick=()=>start(0);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phase==='home')home();else if(phase==='end')render();else{board();squeeze();look()}},120)});
 document.fonts.ready.then(()=>phase==='home'&&home());home();
 </script>
