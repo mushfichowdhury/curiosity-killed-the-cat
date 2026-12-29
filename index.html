@@ -44,6 +44,8 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #demo svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #demo .chip.glow{box-shadow:0 0 0 3px var(--y)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* TODO remove before launch: skip button for testing */
+#skipbox{position:relative;height:0;z-index:3}#skip{position:absolute;right:8px;bottom:4px;font:400 16px/1 Sofia,sans-serif;color:#15110d;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:9px 8px;cursor:pointer}
 #top{display:flex;align-items:center;gap:10px;padding:10px 14px 0;font:400 20px/1 Lond,Impact,sans-serif;flex:none}
 #lives,#nine{display:flex;gap:2px}
 #lives{margin-left:auto}#lives svg{width:21px;height:21px}
@@ -96,8 +98,8 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 @media(prefers-reduced-motion:reduce){.lid,.bonk,.yarn.new,.chip.pulse{animation:none}.chip{transition:none}.ghost{animation-duration:.01s}.chip.pulse{box-shadow:0 0 0 3px #fff}}
 @media(max-width:370px){#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
 @media(max-width:350px){.chip{font-size:17px}.two .go{font-size:21px}.act button{font-size:20px}}
-@media(max-height:720px){#app{--ch:84px}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
-@media(max-height:620px){#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:58px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
+@media(max-height:720px){#app{--ch:84px}#home{--ch:66px}#home p{margin-bottom:0}#demo{margin-bottom:9px}#dclue{margin-top:7px}#home .go{margin-top:12px}#home .body{padding-top:2px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
+@media(max-height:620px){#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:50px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
 @media(min-height:820px){#app{--ch:138px}#clues button{font-size:calc(20px*var(--q,1));padding:10px 14px 11px}#clues{gap:7px}}
 </style>
 </head>
@@ -119,6 +121,8 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div id="top"><span></span><span id="lives"></span><span id="pts"></span></div>
   <div id="clues"></div>
   <div class="cat" id="pc"></div>
+  <!-- TODO remove before launch: skip button for testing (search "skip" for all 3 places) -->
+  <div id="skipbox"><button id="skip">Skip case</button></div>
   <div class="body" id="kb">
     <div id="msg" aria-live="polite"></div>
     <div id="board"></div>
@@ -132,7 +136,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
    sol = weapon and place index for each suspect. kill = the guilty suspect.
    half = seconds for the draining part of the score to halve.
    c = clues; the last one says where the cat was found.
-   Every case is checked by code (verify2.py): one solution, and no clue is filler. Never more than 4 suspects or 5 clues. */
+   Every case is checked by code (verify2.py, verify3.py): one solution, and no clue is filler. Never more than 4 suspects or 5 clues. */
 const CASES=[
 {lv:'easy',half:90,w:['Pinocchio','Isaac Newton','Van Gogh'],t:[['Guitar','a guitar'],['Cheese','some cheese'],['Feather','a feather']],p:[['The Pyramids','at the Pyramids'],['Paris','in Paris'],['The zoo','at the zoo']],
  sol:[[0,2],[2,1],[1,0]],kill:1,mix:[[1,2,0],[1,0,2],[0,2,1]],
@@ -142,7 +146,16 @@ const CASES=[
  c:['The pirate was surrounded by penguins.','The weapon you plug in was in Japan.','The king of the Greek gods had the weapon you eat with.','The silent movie star was at a royal palace.','The pirate wouldn’t touch tea.','The cat was found in London.']},
 {lv:'hard',half:150,w:['Genghis Khan','Florence Nightingale','Sherlock Holmes','The Tooth Fairy'],t:[['Violin','a violin'],['Rolling pin','a rolling pin'],['Pogo stick','a pogo stick'],['Lawn mower','a lawn mower']],p:[['Venice','in Venice'],['Mount Rushmore','at Mount Rushmore'],['The Great Wall','at the Great Wall'],['Niagara Falls','at Niagara Falls']],
  sol:[[2,3],[3,1],[1,2],[0,0]],kill:2,mix:[[2,0,3,1],[0,3,1,2],[1,0,3,2]],
- c:['The two people who really existed were both in North America.','The detective was nowhere near Italy.','The Mongol conqueror was bouncing.','The weapon for cutting grass was under four giant stone faces.','The detective left his violin at home.','The cat was found in China.']}];
+ c:['The two people who really existed were both in North America.','The detective was nowhere near Italy.','The Mongol conqueror was bouncing.','The weapon for cutting grass was under four giant stone faces.','The detective left his violin at home.','The cat was found in China.']},
+{lv:'easy',half:90,w:['Rapunzel','Abraham Lincoln','Humpty Dumpty'],t:[['Umbrella','an umbrella'],['Pizza','a pizza'],['Candle','a candle']],p:[['New York','in New York'],['The Moon','on the Moon'],['Australia','in Australia']],
+ sol:[[2,2],[1,0],[0,1]],kill:0,mix:[[1,0,2],[2,0,1],[2,1,0]],
+ c:['The big egg was somewhere with no air to breathe.','The US president had the weapon that comes in slices.','The one with the very long hair was nowhere near the Statue of Liberty.','The weapon you light wasn’t in space.','The cat was found in the land of kangaroos.']},
+{lv:'medium',half:120,w:['Medusa','Elvis Presley','Goldilocks','Julius Caesar'],t:[['Toothbrush','a toothbrush'],['Broccoli','some broccoli'],['Drum','a drum'],['Kite','a kite']],p:[['The Taj Mahal','at the Taj Mahal'],['Mount Everest','on Mount Everest'],['Las Vegas','in Las Vegas'],['Stonehenge','at Stonehenge']],
+ sol:[[3,0],[1,1],[0,3],[2,2]],kill:0,mix:[[2,1,3,0],[1,2,3,0],[0,3,1,2]],
+ c:['The king of rock and roll was on top of the world.','The weapon you hit with sticks was in the city of casinos.','The girl who stole the porridge had the weapon you use twice a day.','The weapon you fly was nowhere near a mountain.','The one with snakes for hair was in Asia.','The cat was found in India.']},
+{lv:'hard',half:150,w:['Cleopatra','Marie Antoinette','Leonardo da Vinci','Santa Claus'],t:[['Baguette','a baguette'],['Harp','a harp'],['Hammer','a hammer'],['Skateboard','a skateboard']],p:[['Iceland','in Iceland'],['Hawaii','in Hawaii'],['Area 51','at Area 51'],['The Colosseum','at the Colosseum']],
+ sol:[[2,0],[1,1],[0,2],[3,3]],kill:0,mix:[[3,2,0,1],[1,2,3,0],[2,1,3,0]],
+ c:['The two queens were both on islands.','The French queen was nowhere cold.','The man in the red suit was on wheels in Rome.','Neither queen had the French bread.','The weapon with strings was in the United States.','The cat was found on a very icy island.']}];
 /* Score: 900 = nine lives. 15 seconds to read, then lives drain, fast at first and slower later. Never below one life. */
 const READ=15,WRONG=100,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
 const store={get(){try{return JSON.parse(localStorage.getItem('cktc-first')||'{}')}catch(_){return{}}},put(o){try{localStorage.setItem('cktc-first',JSON.stringify(o))}catch(_){}}};
@@ -242,6 +255,8 @@ const pips=(l,bg)=>[...Array(9).keys()].map(i=>pip(i<l,bg)).join('');
 function tock(force){const p=points(),l=lives();$('#pts').textContent=p;if(force||l!==shown){const fell=l<shown;shown=l;$('#lives').innerHTML=pips(l);$('#lives').setAttribute('aria-label',l+' lives left');if(fell&&!force&&!busy)look()}}
 let busy=false;
 setInterval(()=>{const t=performance.now();if(phase==='play'){if(last)time+=(t-last)/1000;tock()}last=t},200);
+// TODO remove before launch: skip button for testing. Skipping saves no score.
+$('#skip').onclick=()=>{if(!busy)start((k+1)%CASES.length)};
 function start(i){k=i;groups=[];order=CASES[i].mix.map(a=>[...a]);sel=null;mode='tie';acc=null;crossed=new Set;time=0;wrong=0;last=0;busy=false;phase='play';tied=i>0;
   $('#home').hidden=$('#end').hidden=true;$('#play').hidden=false;$('#top span').textContent=`Case ${i+1}`;tock(true);
   say(i?`This one’s ${K_().lv}. Tap two things that go together.`:'Start with the first clue. Who is it? <b>Tap them, then tap their weapon.</b>');board();act();clues();look()}
@@ -292,12 +307,17 @@ async function demo(){
 function home(){catSvg($('#hc'),{mood:'wide'});
   // the clue strip only takes the room its longest demo clue needs; the title gets the rest
   const dc=$('#dclue');dc.style.minHeight='0';dc.style.minHeight=Math.max(...DEMO.steps.map(x=>{dc.innerHTML=`<span>${x.t}</span>`;return dc.offsetHeight}))+'px';dc.innerHTML='';
-  // KILLED always runs the full width; the lines above and below are centred, equal in width, and share the height that is left
-  const h=$('#home h1'),w=h.clientWidth-36,H=h.clientHeight-22,K1=w/2.584,u=Math.max(w*.28,Math.min(w*.8,(H-K1*.74-12)/.542)),f=u/3.454,g=u/2.784,b1=f*.74,b2=b1+f*.19+4+K1*.72,b3=b2+8+g*.74;
-  h.innerHTML=`<svg width="${w}" height="${b3+2}" viewBox="0 0 ${w} ${b3+2}" aria-hidden="true" text-anchor="middle"><text x="${w/2}" y="${b1}" font-size="${f}">Curiosity</text><text x="${w/2}" y="${b2}" font-size="${K1}">KILLED</text><text x="${w/2}" y="${b3}" font-size="${g}">the cat</text></svg>`;demo()}
+  // three lines, all exactly the same width: each is sized from its real ink edges, and the block is as wide as the height allows
+  const h=$('#home h1'),c=document.createElement('canvas').getContext('2d');c.font='900 100px Lond,Impact,sans-serif';
+  const ink=['CURIOSITY','KILLED','THE CAT'].map(t=>{const m=c.measureText(t),l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;return{t,l,w:r-l,up:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}});
+  const gap=6,w=Math.min(h.clientWidth-36,(h.clientHeight-20-gap*2)/ink.reduce((a,b)=>a+b.h/b.w,0));let y=0;
+  const rows=ink.map(o=>{const z=w/o.w,r=`<text x="${-o.l*z}" y="${y+o.up*z}" font-size="${z*100}">${o.t}</text>`;y+=o.h*z+gap;return r}).join('');
+  h.innerHTML=`<svg width="${w}" height="${y-gap}" viewBox="0 0 ${w} ${y-gap}" aria-hidden="true">${rows}</svg>`;demo()}
 $('#board').onclick=e=>{const b=e.target.closest('.chip');if(b)tap(+b.dataset.c,+b.dataset.i)};
 $('#clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;crossed.has(i)?crossed.delete(i):crossed.add(i);b.classList.toggle('x',crossed.has(i));b.setAttribute('aria-pressed',crossed.has(i))};
-$('#side').onclick=side;$('#main').onclick=main;$('#start').onclick=()=>start(0);
+$('#side').onclick=side;$('#main').onclick=main;// the start button picks up at the first case you haven't scored yet
+const nextUp=()=>{const i=CASES.findIndex((_,x)=>firsts[x]==null);return i<0?0:i};
+$('#start').textContent=Object.keys(firsts).length>=CASES.length?'Practice from case 1':`Open case ${nextUp()+1}`;$('#start').onclick=()=>start(nextUp());
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phase==='home')home();else if(phase==='end')render();else{board();squeeze();look()}},120)});
 document.fonts.ready.then(()=>phase==='home'&&home());home();
 </script>
