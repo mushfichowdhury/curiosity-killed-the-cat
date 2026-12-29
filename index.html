@@ -47,7 +47,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #dclue{margin:10px 14px 4px;background:#fff;padding:9px 13px 10px;font-size:19px;line-height:1.2;font-weight:550;min-height:calc(2.4em + 19px);display:flex;align-items:center;transform:rotate(-.4deg);transition:opacity .25s;flex:none}
 #dclue mark{background:none;color:inherit;box-shadow:inset 0 -.5em 0 transparent;transition:box-shadow .25s}
 #dclue mark.on{box-shadow:inset 0 -.62em 0 var(--y)}
-#dmsg{min-height:36px;display:grid;place-items:center;text-align:center;font:900 23px/1 Lond,Impact,sans-serif;color:var(--y)}
+#dmsg{min-height:36px;display:grid;place-items:center;text-align:center;font:900 23px/1 Lond,Impact,sans-serif;color:#fff}
 #demo{position:relative;height:108px;margin:2px -10px 12px;--h:48px}
 #demo svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #demo .chip.glow{box-shadow:0 0 0 3px var(--y)}
@@ -67,7 +67,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #clues button.x{background:none;color:#6d5313;text-decoration:line-through;box-shadow:inset 0 0 0 2px #d9a31a}
 #kb{padding:0 8px calc(8px + env(safe-area-inset-bottom))}
 #msg{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.15;padding:0 6px 4px;text-wrap:balance}
-#heads{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;font:400 18px/1 Lond,Impact,sans-serif;color:var(--y);padding-bottom:6px}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;font:400 18px/1 Lond,Impact,sans-serif;color:var(--y);padding-bottom:6px}#dheads{margin:2px -10px 0;font-size:17px;padding-bottom:4px}
 #board{position:relative;height:calc(var(--n)*(var(--h) + 6px));--h:clamp(44px,6.9dvh,54px)}
 #board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .yarn{fill:none;stroke-width:5;stroke-linecap:round}
@@ -153,6 +153,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div class="links"><button id="hdrill">Practice</button><button id="hwear">Outfits</button></div>
   <div class="body">
     <div id="dmsg" aria-hidden="true"></div>
+    <div class="heads" id="dheads" aria-hidden="true"><span>Who</span><span>What</span><span>Where</span></div>
     <div id="demo" aria-hidden="true"></div>
     <p id="pitch"></p>
     <div class="two solo" id="hb"><button class="go" id="start">Open today’s case</button><button class="go alt" id="hpast">Past cases</button></div>
@@ -168,7 +169,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div id="skipbox"><button id="skip">Skip case</button></div>
   <div class="body" id="kb">
     <div id="msg" aria-live="polite"></div>
-    <div id="heads"><span>Who</span><span>What</span><span>Where</span></div>
+    <div class="heads" id="heads"><span>Who</span><span>What</span><span>Where</span></div>
     <div id="board"></div>
     <div class="act"><button id="side"></button><button id="main"></button></div>
   </div>
