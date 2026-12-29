@@ -49,7 +49,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #top{display:flex;align-items:center;gap:10px;padding:10px 14px 0;font:400 20px/1 Lond,Impact,sans-serif;flex:none}
 #lives,#nine{display:flex;gap:2px}
 #lives{margin-left:auto}#lives svg{width:21px;height:21px}
-#pts{font-weight:900;font-size:30px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+#top span{white-space:nowrap}#pts{font-weight:900;font-size:30px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
 #nine{justify-content:center;gap:4px;margin:6px 0 2px}#nine svg{width:28px;height:28px}
 #end .n{font:900 72px/.86 Lond,Impact,sans-serif;color:var(--y)}#end .n small{font-size:26px;font-weight:400;color:#fff}
 #clues{flex:1;min-height:0;padding:9px 14px 4px;display:flex;flex-direction:column;justify-content:center;gap:5px}
@@ -113,7 +113,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div class="body">
     <div id="dmsg" aria-hidden="true"></div>
     <div id="demo" aria-hidden="true"></div>
-    <p>Work out <b>who killed Sirius, with what and where.</b> Be quick: every life he keeps is worth 100 points.</p>
+    <p>Work out <b>who killed Sirius, with what and where.</b> Be quick: his nine lives slip away while you think.</p>
     <button class="go" id="start">Open case 1</button>
   </div>
 </section>
@@ -156,9 +156,11 @@ const CASES=[
 {lv:'hard',half:150,w:['Cleopatra','Marie Antoinette','Leonardo da Vinci','Santa Claus'],t:[['Baguette','a baguette'],['Harp','a harp'],['Hammer','a hammer'],['Skateboard','a skateboard']],p:[['Iceland','in Iceland'],['Hawaii','in Hawaii'],['Area 51','at Area 51'],['The Colosseum','at the Colosseum']],
  sol:[[2,0],[1,1],[0,2],[3,3]],kill:0,mix:[[3,2,0,1],[1,2,3,0],[2,1,3,0]],
  c:['The two queens were both on islands.','The French queen was nowhere cold.','The man in the red suit was on wheels in Rome.','Neither queen had the French bread.','The weapon with strings was in the United States.','The cat was found on a very icy island.']}];
-/* Score: 900 = nine lives. 15 seconds to read, then lives drain, fast at first and slower later. Never below one life. */
+/* The score is how many of nine lives are left, and time breaks ties. Lives come from a hidden 900 (100 each):
+   15 seconds to read, then it drains, fast at first and slower later. A wrong accusation takes a whole life. Never below one life. */
 const READ=15,WRONG=100,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
-const store={get(){try{return JSON.parse(localStorage.getItem('cktc-first')||'{}')}catch(_){return{}}},put(o){try{localStorage.setItem('cktc-first',JSON.stringify(o))}catch(_){}}};
+// First results: {case: {l: lives left, t: seconds, w: wrong accusations}}. Older ones were saved as points, with no time.
+const store={get(){try{const o=JSON.parse(localStorage.getItem('cktc-first')||'{}')||{};for(const i in o)if(typeof o[i]==='number')o[i]={l:Math.ceil(o[i]/100)};return o}catch(_){return{}}},put(o){try{localStorage.setItem('cktc-first',JSON.stringify(o))}catch(_){}}};
 let firsts=store.get();
 /* Cases opened but not solved yet: {case: {t0: when it was opened, time, wrong, groups, order, crossed}}.
    The clock is worked out from t0, so reloading, closing the page or switching tabs never stops or restarts it. */
@@ -197,7 +199,7 @@ const pip=(on,bg)=>`<svg viewBox="-125 -155 250 255" aria-hidden="true">${on?`<p
 let k=0,groups=[],order=[],sel=null,mode='tie',acc=null,crossed=new Set,time=0,t0=0,wrong=0,phase='home',tied=false,fresh=null;
 const K_=()=>CASES[k],N=()=>K_().w.length,label=(c,i)=>c===0?K_().w[i]:c===1?K_().t[i][0]:K_().p[i][0];
 const size=g=>[0,1,2].filter(c=>g[c]!=null).length,of=(c,i)=>groups.find(g=>g[c]===i),full=()=>groups.filter(g=>size(g)===3);
-let final=0,practice=false;const mmss=s=>s>=3600?`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+let practice=false;const left=n=>`${n} ${n===1?'life':'lives'} left`,mmss=s=>s>=3600?`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function low(c,i){const s=label(c,i);return c===1?s[0].toLowerCase()+s.slice(1):s.replace(/^The /,'the ')}
 function align(){ // each tied group gets a row of its own, so a finished case reads straight across
   const used=[];groups.forEach(g=>{const cs=[0,1,2].filter(c=>g[c]!=null);let row=order[cs[0]].indexOf(g[cs[0]]);
@@ -249,8 +251,8 @@ function confirm_(g){mode='confirm';acc=g;sel=null;const c=K_();say(`It was <b>$
 function main(){
   if(mode==='confirm'){const c=K_(),g=acc,s=c.sol[c.kill];const right=(g[0]===c.kill)+(g[1]===s[0])+(g[2]===s[1]);
     if(right===3)return win();
-    wrong++;busy=true;mode='tie';acc=null;tock();save();board();act();catSvg($('#pc'),{mood:'dead',ghost:true,lost:9-shown});navigator.vibrate&&navigator.vibrate(60);
-    say(right?`Not quite. <b>${right} of those 3 ${right===1?'is':'are'} right.</b> That cost a life.`:'None of those three. That cost a life.');
+    const had=lives();wrong++;const cost=lives()<had?' That cost a life.':' He’s on his last life.';busy=true;mode='tie';acc=null;tock();save();board();act();catSvg($('#pc'),{mood:'dead',ghost:true,lost:9-shown});navigator.vibrate&&navigator.vibrate(60);
+    say(right?`Not quite. <b>${right} of those 3 ${right===1?'is':'are'} right.</b>${cost}`:`None of those three.${cost}`);
     return setTimeout(()=>{busy=false;if(phase==='play'&&mode==='tie')look()},1100)}
   const f=full();sel=null;if(f.length===1)return confirm_(f[0]);mode='pick';say('Which row killed the cat?');draw()}
 function side(){
@@ -258,7 +260,7 @@ function side(){
   if(sel&&of(sel.c,sel.i)){const g=of(sel.c,sel.i);say(`<b>${label(sel.c,sel.i)}</b> is loose again.`);g[sel.c]=null;if(size(g)<2)groups=groups.filter(x=>x!==g);sel=null;return draw()}}
 let shown=9;
 const pips=(l,bg)=>[...Array(9).keys()].map(i=>pip(i<l,bg)).join('');
-function tock(force){const p=points(),l=lives();$('#pts').textContent=p;if(force||l!==shown){const fell=l<shown;shown=l;$('#lives').innerHTML=pips(l);$('#lives').setAttribute('aria-label',l+' lives left');if(fell&&!force&&!busy)look()}}
+function tock(force){const l=lives();$('#pts').textContent=time<3600?mmss(time):'1h+';if(force||l!==shown){const fell=l<shown;shown=l;$('#lives').innerHTML=pips(l);$('#lives').setAttribute('aria-label',l+' lives left');if(fell&&!force&&!busy)look()}}
 let busy=false;
 const clock=()=>{time=Math.max(time,(Date.now()-t0)/1000)},tick=()=>{if(phase==='play'){clock();tock()}};
 setInterval(tick,200);addEventListener('visibilitychange',tick);addEventListener('pagehide',save);
@@ -273,14 +275,14 @@ function start(i){k=i;firsts=store.get();practice=firsts[i]!=null;const n=CASES[
   $('#home').hidden=$('#end').hidden=true;$('#play').hidden=false;$('#top span').textContent=`Case ${i+1}`;tock(true);
   say(on?'Welcome back. The clock kept running.':i?`This one’s ${K_().lv}. Tap two things that go together.`:'Start with the first clue. Who is it? <b>Tap them, then tap their weapon.</b>');board();act();clues();look();save()}
 function fit(el,max){const w=el.clientWidth-36;el.querySelectorAll('span').forEach(s=>{if(s.classList.contains('s'))return;s.style.fontSize='100px';s.style.position='absolute';const z=w/s.getBoundingClientRect().width*100;s.style.position='';s.style.fontSize=Math.min(z,max)+'px'})}
-function win(){clock();final=points();shown=Math.ceil(final/100);phase='end';firsts=store.get();practice=firsts[k]!=null;if(!practice){firsts[k]=final;store.put(firsts)}forget(k);render()}
+function win(){clock();shown=lives();phase='end';firsts=store.get();practice=firsts[k]!=null;if(!practice){firsts[k]={l:shown,t:Math.floor(time),w:wrong};store.put(firsts)}forget(k);render()}
 function render(){
-  $('#play').hidden=true;const done=Object.keys(firsts).length,sum=Object.values(firsts).reduce((a,b)=>a+b,0),E=$('#end'),c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/);E.hidden=false;
+  $('#play').hidden=true;const done=Object.keys(firsts).length,sum=Object.values(firsts).reduce((a,b)=>a+b.l,0),E=$('#end'),c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/);E.hidden=false;
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
-  <div class="cat" id="ec"></div><div class="body"><div class="n">${final}<small> of 900</small></div><div id="nine" aria-label="${shown} of 9 lives left">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first score, <b>${firsts[k]}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}${done>1&&!practice?` Total so far: <b>${sum}</b> of ${done*900}.`:''}</p>
+  <div class="cat" id="ec"></div><div class="body"><div class="n">${left(shown)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first go, <b>${left(firsts[k].l)}${firsts[k].t!=null?` in ${mmss(firsts[k].t)}`:''}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}${done>1&&!practice?` So far you’ve saved <b>${sum} of ${done*9}</b> lives.`:''}</p>
   <div class="two"><button class="go" id="share">Copy my score</button><button class="go alt" id="next">${k<CASES.length-1?`Open case ${k+2}`:'Practice again'}</button></div></div>`;
   catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14)/3/.9));
-  $('#share').onclick=async e=>{const b=e.currentTarget,t=`Curiosity Killed the Cat, case ${k+1}\n${firsts[k]??final} of 900 points\n${'🐈‍⬛'.repeat(Math.ceil((firsts[k]??final)/100))}${'👻'.repeat(9-Math.ceil((firsts[k]??final)/100))}\n${Math.ceil((firsts[k]??final)/100)} of 9 lives left\nCan you beat it?\nhttps://mushfichowdhury.github.io/curiosity-killed-the-cat/`;let ok=true;
+  $('#share').onclick=async e=>{const b=e.currentTarget,f=firsts[k],t=`Curiosity Killed the Cat, case ${k+1}\n${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}\n${'🐈‍⬛'.repeat(f.l)}${'👻'.repeat(9-f.l)}\nCan you beat it?\nhttps://mushfichowdhury.github.io/curiosity-killed-the-cat/`;let ok=true;
     try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
     b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent='Copy my score',1600)};
   $('#next').onclick=()=>start((k+1)%CASES.length)}
@@ -333,7 +335,7 @@ $('#start').textContent=Object.keys(firsts).length>=CASES.length?'Practice from 
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phase==='home')home();else if(phase==='end')render();else{board();squeeze();look()}},120)});
 document.fonts.ready.then(()=>phase==='home'?home():phase==='play'&&draw());
 // a case left half finished opens straight back up
-const left=Object.entries(saved.get()).filter(([i,o])=>CASES[i]&&o&&o.t0>0&&firsts[i]==null).sort((a,b)=>b[1].t0-a[1].t0)[0];
-left?start(+left[0]):home();
+const undone=Object.entries(saved.get()).filter(([i,o])=>CASES[i]&&o&&o.t0>0&&firsts[i]==null).sort((a,b)=>b[1].t0-a[1].t0)[0];
+undone?start(+undone[0]):home();
 </script>
 </body></html>

@@ -11,14 +11,14 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 ## Daily play
 
 - [ ] **A new case every day.** Everyone gets the same case on the same date. Decide which time zone the day rolls over in.
-- [ ] **Easy Monday to hard Sunday,** with a special victory for solving all seven.
+- [ ] **Easy Monday to hard Sunday,** with a special victory for solving all seven. The weekly score is lives saved out of 63.
 - [ ] **Move the cases into their own file,** so adding one doesn't touch the game code.
 - [ ] **Check every new case automatically** before it goes in: exactly one solution, and no clue that can be ignored.
 - [ ] **Streaks and past cases.** Replaying an old case shouldn't extend a streak.
 
 ## Competing
 
-- [ ] **Shared leaderboard.** Needs a database. Supabase would cover it.
+- [ ] **Shared leaderboard,** ranked by lives left, then time. Needs a database. Supabase would cover it.
 - [ ] **Friends leaderboard** with an invite link.
 - [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For a public leaderboard, the server should hold the answer, time the case and work out the score.
 - [x] **Close the reload loophole.** Done: the clock runs from when a case is first opened, even if the page is reloaded or closed.
