@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Curiosity Killed the Cat</title>
+<title>Who Killed Sirius the Cat?</title>
 <meta name="description" content="A murder mystery you solve with yarn. Work out who, with what and where before the cat runs out of lives.">
-<meta property="og:title" content="Curiosity Killed the Cat">
+<meta property="og:title" content="Who Killed Sirius the Cat?">
 <meta property="og:description" content="A murder mystery you solve with yarn. Work out who, with what and where before the cat runs out of lives.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mushfichowdhury.github.io/curiosity-killed-the-cat/">
 <meta property="og:image" content="https://mushfichowdhury.github.io/curiosity-killed-the-cat/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Curiosity Killed the Cat: a black cat with green eyes peeks over a hill">
+<meta property="og:image:alt" content="Who Killed Sirius the Cat? A black cat with green eyes peeks over a hill">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -111,13 +111,13 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.1;color:#cfc6bb;margin:4px 0 10px}.stats b{display:block;font:900 27px/1 Lond,Impact,sans-serif;color:#fff}
 .title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.1;color:#cfc6bb;font-size:16px}.title b{font:900 28px/1 Lond,Impact,sans-serif;color:var(--y)}
 #res p{margin:0 0 8px;font-size:16px;line-height:1.15;min-height:1.15em}#res .next{text-align:center;font-size:18px;margin:0 0 10px}.cd{font-variant-numeric:tabular-nums}#who{text-align:center}
-.links #yb{right:8px}#ready .body{padding:10px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}#ready h2{white-space:nowrap;font:900 clamp(25px,8vw,31px)/1 Lond,Impact,sans-serif;color:var(--y);margin:4px 0 8px}#ready p{text-wrap:balance;margin-bottom:10px}#ready p b{color:var(--y)}#ready .go{margin-top:14px}
-.links #hwear,.links #rh{right:8px}.links #rp{left:8px}
-#past h2,#wear h2{font:900 clamp(28px,9vw,40px)/1 Lond,Impact,sans-serif;padding:16px 16px 2px}.sub{padding:0 16px 8px;font-size:17px;line-height:1.2;text-wrap:balance}
-#past .strips{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 10px;display:flex;flex-direction:column;gap:5px}#past{--ch:56px}
-#past .strips button{flex:none;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;background:var(--w);font-size:18px}#past .strips b{font:900 24px/1 Lond,Impact,sans-serif;min-width:30px}#past .strips span{flex:1}#past .strips em{font:400 20px/1 Lond,Impact,sans-serif;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:4px}
-#past .strips .done{background:none;box-shadow:inset 0 0 0 2px #d9a31a}#past .strips .done em{text-decoration:none}
-#past .body,#wear .body{padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
+.links #yb{right:8px}#ready .body{padding:10px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}#ready h2{white-space:nowrap;font:900 clamp(22px,7.5vw,31px)/1 Lond,Impact,sans-serif;color:var(--y);margin:4px 0 8px}#ready p{text-wrap:balance;margin-bottom:10px}#ready p b{color:var(--y)}#ready .go{margin-top:14px}
+.links #hdrill{left:8px}.links #hwear,.links #rh{right:8px}.links #rp{left:8px}
+#past h2,#wear h2,#drills h2{font:900 clamp(28px,9vw,40px)/1 Lond,Impact,sans-serif;padding:16px 16px 2px}.sub{padding:0 16px 8px;font-size:17px;line-height:1.2;text-wrap:balance}
+#past .strips,#drills .strips{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 10px;display:flex;flex-direction:column;gap:5px}#past,#drills{--ch:56px}
+#past .strips button,#drills .strips button{flex:none;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;background:var(--w);font-size:18px}#past .strips b,#drills .strips b{font:900 24px/1 Lond,Impact,sans-serif;min-width:30px}#past .strips span,#drills .strips span{flex:1}#past .strips em,#drills .strips em{font:400 20px/1 Lond,Impact,sans-serif;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:4px}
+#past .strips .done,#drills .strips .done{background:none;box-shadow:inset 0 0 0 2px #d9a31a}#past .strips .done em,#drills .strips .done em{text-decoration:none}
+#past .body,#wear .body,#drills .body{padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
 .tiles{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(108px,1fr);gap:8px;padding:2px 14px 12px}
 .tiles button{position:relative;background:var(--k);color:#fff;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;text-align:center;padding-bottom:9px;line-height:1.1}.tiles .cat{flex:1;height:auto;min-height:56px;background:#fff3dc;margin:0 0 6px;overflow:hidden}.tiles .cat>svg{inset:auto 0 0;height:72%;top:28%}
 .tiles b{font:900 20px/1 Lond,Impact,sans-serif}.tiles small{font-size:15px;color:#cfc6bb}.tiles [aria-pressed]{box-shadow:0 0 0 4px var(--k),0 0 0 7px var(--w)}.tiles [aria-pressed] small{color:var(--y);font-weight:700}
@@ -134,21 +134,21 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 .bonk{animation:bonk .4s}
 @keyframes bonk{25%{transform:translateY(16px) scaleY(.86)}60%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.lid,.bonk,.purr,.huff,.say,.yarn.new,.chip.pulse{animation:none}.chip{transition:none}.ghost{animation-duration:.01s}.chip.pulse{box-shadow:0 0 0 3px #fff}}
-@media(max-width:370px){#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
+@media(max-width:370px){#top #pts{min-width:0}#top #lives svg{width:17px;height:17px}#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
 @media(max-width:350px){.chip{font-size:17px}.two .go{font-size:21px}.act button{font-size:20px}}
 @media(max-height:720px){#app{--ch:84px}#home{--ch:66px}#home p{margin-bottom:0}#demo{margin-bottom:9px}#dclue{margin-top:7px}#home .go{margin-top:12px}#home .body{padding-top:2px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
-@media(max-height:620px){#why{--ch:38px}#why p{font-size:16px;padding:5px 10px 6px;line-height:1.24}#why .strips{gap:4px}#why h2{padding:10px 12px 4px}#res{--ch:46px}.stats{margin:2px 0 7px}.stats b{font-size:23px}#res .title b{font-size:23px}#res .title,#res p{font-size:15px}#res .next{font-size:16px;margin-bottom:6px}#past h2,#wear h2{padding:10px 12px 2px}.sub{padding:0 12px 6px;font-size:16px}#past{--ch:38px}#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:50px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
+@media(max-height:620px){#why{--ch:38px}#why p{font-size:16px;padding:5px 10px 6px;line-height:1.24}#why .strips{gap:4px}#why h2{padding:10px 12px 4px}#res{--ch:46px}.stats{margin:2px 0 7px}.stats b{font-size:23px}#res .title b{font-size:23px}#res .title,#res p{font-size:15px}#res .next{font-size:16px;margin-bottom:6px}#past h2,#wear h2,#drills h2{padding:10px 12px 2px}.sub{padding:0 12px 6px;font-size:16px}#past,#drills{--ch:38px}#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:50px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
 @media(min-height:820px){#app{--ch:138px}#clues button{font-size:calc(20px*var(--q,1));padding:10px 14px 11px}#clues{gap:7px}}
 </style>
 </head>
 <body>
 <main id="app">
 <section id="home">
-  <h1 aria-label="Curiosity killed the cat"></h1>
+  <h1 aria-label="Who killed Sirius the cat?"></h1>
   <p class="sr">How to play: clues never name anyone. Work out what each clue means, tap the two things that go together, and they are tied with yarn. Tie a suspect, a weapon and a place, then accuse them.</p>
   <div id="dclue" aria-hidden="true"></div>
   <div class="cat" id="hc"></div>
-  <div class="links"><button id="hwear">Outfits</button></div>
+  <div class="links"><button id="hdrill">Practice</button><button id="hwear">Outfits</button></div>
   <div class="body">
     <div id="dmsg" aria-hidden="true"></div>
     <div id="demo" aria-hidden="true"></div>
@@ -174,6 +174,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 <section id="res" hidden></section>
 <section id="past" hidden></section>
 <section id="wear" hidden></section>
+<section id="drills" hidden></section>
 </main>
 <script src="cases.js"></script>
 <script>
@@ -186,6 +187,9 @@ const dayNo=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5),START=dayNo(...FIRST_DA
 // which case belongs to today, by the player's own calendar
 const today=()=>{const d=new Date;return dayNo(d.getFullYear(),d.getMonth()+1,d.getDate())-START};
 const dateOf=i=>new Date((START+i)*864e5).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
+// practice cases are numbered from 1000 so they never mix with the daily ones
+const DRILL=1000,isDrill=i=>i>=DRILL,caseAt=i=>isDrill(i)?PRACTICE[i-DRILL]:CASES[i],drillName=i=>`Practice ${i-DRILL+1}`;
+const bests={get(){try{return JSON.parse(localStorage.getItem(SK+'practice')||'{}')||{}}catch(_){return{}}},add(i,t){const o=this.get(),n=i-DRILL,had=o[n];o[n]=had==null?t:Math.min(had,t);try{localStorage.setItem(SK+'practice',JSON.stringify(o))}catch(_){}return had}};
 const daily=()=>today()<CASES.length?today():-1; // -1: no case written for today
 const untilNext=()=>{const n=new Date,m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),x=Math.max(0,Math.ceil((m-n)/1000));return[x/3600,x/60%60,x%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')};
 const READ=15,WRONG=100,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
@@ -206,11 +210,9 @@ function compare(o){if(!o||!o.bins)return'';if(o.players<2)return'You’re the f
   return o.beat>=50?`Faster than ${o.beat}% of players`:`The typical time is ${mmss(o.mid)}`}
 /* Days in a row with that day's own case solved: {last: case number, run, best}. Past cases don't count. */
 const days={get(){try{const d=JSON.parse(localStorage.getItem(SK+'days')||'null')||{run:0,best:0};if(typeof d.last==='string')d.last=dayNo(...d.last.split('-').map(Number))-START;return d}catch(_){return{run:0,best:0}}},
-  // returns the outfit this earned, if any
-  add(i){const d=this.get(),had=d.best||0;if(d.last>=i)return null;d.run=d.last===i-1?d.run+1:1;d.last=i;d.best=Math.max(had,d.run);try{localStorage.setItem(SK+'days',JSON.stringify(d))}catch(_){}
-    return OUTFITS.find(x=>x.days===d.run&&x.days>had)||null},
+  add(i){const d=this.get(),had=d.best||0;if(d.last>=i)return;d.run=d.last===i-1?d.run+1:1;d.last=i;d.best=Math.max(had,d.run);try{localStorage.setItem(SK+'days',JSON.stringify(d))}catch(_){}},
   run(){const d=this.get();return d.last>=today()-1||TEST?d.run:0},best(){return this.get().best||0}};
-const owned=x=>TEST||days.best()>=x.days;
+const played=()=>Object.keys(store.get()).filter(i=>CASES[i]).length,owned=x=>TEST||played()>=x.need;
 function dress(id){wearing=id;hatted();try{localStorage.setItem(SK+'wear',id)}catch(_){}}
 /* A title for how fast you were. */
 const TITLES=[[30,'Cat burglar','In and out before anyone noticed.'],[60,'Top cat','Nothing gets past you.'],[120,'Curious cat','You asked all the right questions.'],[210,'Cool cat','You never looked rushed.'],[360,'Cat nap','You closed your eyes for a bit, didn’t you?'],[1/0,'House cat','You got there. After dinner.']];
@@ -245,14 +247,14 @@ function hurts(l){let s='';
   if(l>=3)s+=`<g><path d="M72-141L118-116L112-84L52-108Z" fill="#fff"/><path d="M66-128L115-100M60-117L112-90" stroke="#cfc6bb" stroke-width="4"/></g>`;
   return s}
 const CONE=`<path d="M-108 70L-196-128Q0-196 196-128L108 70Z" fill="#fff" stroke="${K}" stroke-width="6"/>`;
-/* Outfits, earned by playing days in a row. back = drawn behind his head, front = on top. */
+/* Outfits, earned by how many cases you've solved, today's or past ones. Practice and replays don't count. back = drawn behind his head, front = on top. */
 const LINE=`stroke="${K}" stroke-width="5" stroke-linejoin="round"`;
-const OUTFITS=[{id:'',name:'Just Sirius',days:0},
- {id:'party',name:'Party hat',days:3,front:`<g transform="rotate(7 0 -84)"><path d="M-38-82L0-176L38-82Q0-68-38-82Z" fill="#ff5a41" ${LINE}/><path d="M-29-106L22-120M-17-134L12-143" stroke="#fff3dc" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-176" r="13" fill="#6cc0ff" ${LINE}/></g>`},
- {id:'detective',name:'Detective hat',days:7,front:`<path d="M-72-74Q-70-152 0-154Q70-152 72-74Z" fill="#b98a56" ${LINE}/><path d="M-34-146L-46-80M0-152V-80M34-146L46-80M-66-112H66" stroke="#8a6238" stroke-width="5"/><path d="M-100-66Q-60-104 0-104Q60-104 100-66Q50-74 0-74Q-50-74-100-66Z" fill="#8a6238" ${LINE}/><circle cx="0" cy="-155" r="9" fill="#8a6238" ${LINE}/>`},
- {id:'monocle',name:'Monocle',days:14,front:`<circle cx="48" cy="-2" r="43" fill="#fff" fill-opacity=".14" stroke="#fff3dc" stroke-width="9"/><path d="M91 4Q112 20 104 58" fill="none" stroke="#fff3dc" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>`},
- {id:'cape',name:'Cape',days:30,back:[1,-1].map(k=>`<g transform="scale(${k} 1)"><path d="M60 92L200 62Q204-14 168-104Q142-48 100-24Z" fill="#8f1d12" ${LINE}/><path d="M76 80L182 52Q184-8 162-70Q142-32 106-10Z" fill="#e2331f"/></g>`).join('')},
- {id:'crown',name:'Crown',days:100,front:`<path d="M-66-80L-78-150L-38-118L0-168L38-118L78-150L66-80Q0-60-66-80Z" fill="#ffe58a" ${LINE}/><circle cx="0" cy="-92" r="10" fill="#e2331f"/><circle cx="-36" cy="-94" r="8" fill="#6cc0ff"/><circle cx="36" cy="-94" r="8" fill="#6cc0ff"/><circle cx="0" cy="-168" r="8" fill="#fff" ${LINE}/>`}];
+const OUTFITS=[{id:'',name:'Just Sirius',need:0},
+ {id:'party',name:'Party hat',need:3,front:`<g transform="rotate(7 0 -84)"><path d="M-38-82L0-176L38-82Q0-68-38-82Z" fill="#ff5a41" ${LINE}/><path d="M-29-106L22-120M-17-134L12-143" stroke="#fff3dc" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-176" r="13" fill="#6cc0ff" ${LINE}/></g>`},
+ {id:'detective',name:'Detective hat',need:7,front:`<path d="M-72-74Q-70-152 0-154Q70-152 72-74Z" fill="#b98a56" ${LINE}/><path d="M-34-146L-46-80M0-152V-80M34-146L46-80M-66-112H66" stroke="#8a6238" stroke-width="5"/><path d="M-100-66Q-60-104 0-104Q60-104 100-66Q50-74 0-74Q-50-74-100-66Z" fill="#8a6238" ${LINE}/><circle cx="0" cy="-155" r="9" fill="#8a6238" ${LINE}/>`},
+ {id:'monocle',name:'Monocle',need:14,front:`<circle cx="48" cy="-2" r="43" fill="#fff" fill-opacity=".14" stroke="#fff3dc" stroke-width="9"/><path d="M91 4Q112 20 104 58" fill="none" stroke="#fff3dc" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>`},
+ {id:'cape',name:'Cape',need:30,back:[1,-1].map(k=>`<g transform="scale(${k} 1)"><path d="M60 92L200 62Q204-14 168-104Q142-48 100-24Z" fill="#8f1d12" ${LINE}/><path d="M76 80L182 52Q184-8 162-70Q142-32 106-10Z" fill="#e2331f"/></g>`).join('')},
+ {id:'crown',name:'Crown',need:100,front:`<path d="M-66-80L-78-150L-38-118L0-168L38-118L78-150L66-80Q0-60-66-80Z" fill="#ffe58a" ${LINE}/><circle cx="0" cy="-92" r="10" fill="#e2331f"/><circle cx="-36" cy="-94" r="8" fill="#6cc0ff"/><circle cx="36" cy="-94" r="8" fill="#6cc0ff"/><circle cx="0" cy="-168" r="8" fill="#fff" ${LINE}/>`}];
 let wearing='';const hatted=()=>document.documentElement.classList.toggle('hat',['party','detective','crown'].includes(wearing));
 try{wearing=localStorage.getItem(SK+'wear')||''}catch(_){}
 hatted();
@@ -266,7 +268,7 @@ const pip=(on,bg)=>`<svg viewBox="-125 -155 250 255" aria-hidden="true">${on?`<p
 // ---- board ---------------------------------------------------------------
 /* groups: tied-together sets, each {0:suspect,1:weapon,2:place} with 2 or 3 filled. order[col][row] = which chip sits there */
 let k=0,groups=[],order=[],sel=null,mode='tie',acc=null,crossed=new Set,time=0,t0=0,wrong=0,first=null,openedOn=0,phase='home',tied=false,fresh=null;
-const K_=()=>CASES[k],N=()=>K_().w.length,label=(c,i)=>c===0?K_().w[i]:c===1?K_().t[i][0]:K_().p[i][0];
+const K_=()=>caseAt(k),N=()=>K_().w.length,label=(c,i)=>c===0?K_().w[i]:c===1?K_().t[i][0]:K_().p[i][0];
 const size=g=>[0,1,2].filter(c=>g[c]!=null).length,of=(c,i)=>groups.find(g=>g[c]===i),full=()=>groups.filter(g=>size(g)===3);
 let practice=false;const left=n=>`${n} ${n===1?'life':'lives'} left`,mmss=s=>s>=3600?`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function low(c,i){const s=label(c,i);return c===1?s[0].toLowerCase()+s.slice(1):s.replace(/^The /,'the ')}
@@ -337,20 +339,20 @@ const clock=()=>{time=Math.max(time,(Date.now()-t0)/1000)},tick=()=>{if(phase===
 setInterval(tick,200);addEventListener('visibilitychange',tick);addEventListener('pagehide',save);
 // Only with ?test. Skipping forgets the case, so it opens fresh next time.
 $('#skipbox').hidden=!TEST;
-$('#skip').onclick=()=>{if(!busy){forget(k);start((k+1)%CASES.length)}};
-function start(i){k=i;firsts=store.get();practice=firsts[i]!=null;const n=CASES[i].w.length,o=practice?null:saved.get()[i],on=!!o&&o.t0>0;
-  groups=[];order=CASES[i].mix.map(a=>[...a]);sel=null;mode='tie';acc=null;crossed=new Set;time=0;wrong=0;first=null;openedOn=today();t0=Date.now();busy=false;phase='play';
+$('#skip').onclick=()=>{if(!busy){forget(k);start(isDrill(k)?DRILL+(k-DRILL+1)%PRACTICE.length:(k+1)%CASES.length)}};
+function start(i){k=i;firsts=store.get();practice=isDrill(i)||firsts[i]!=null;const n=caseAt(i).w.length,o=practice?null:saved.get()[i],on=!!o&&o.t0>0;
+  groups=[];order=caseAt(i).mix.map(a=>[...a]);sel=null;mode='tie';acc=null;crossed=new Set;time=0;wrong=0;first=null;openedOn=today();t0=Date.now();busy=false;phase='play';
   if(on){t0=o.t0;time=o.time||0;wrong=o.wrong||0;first=o.first??null;openedOn=o.on??-1;clock();
     if(Array.isArray(o.groups)&&Array.isArray(o.order)&&o.order.length===3&&o.order.every(a=>a.length===n)){groups=o.groups;order=o.order;crossed=new Set(o.crossed)}}
-  show('play');$('#play').classList.toggle('four',n>3);$('#top span').textContent=`Case ${i+1}`;tock(true);
+  show('play');$('#play').classList.toggle('four',n>3);$('#top span').textContent=isDrill(i)?drillName(i):`Case ${i+1}`;tock(true);
   say(on?'Welcome back. The clock kept running.':Object.keys(firsts).length?'Tap two things that go together.':'Start with the first clue. <b>Tap the two things it ties together.</b>');board();act();clues();look();save()}
-const show=id=>['home','ready','play','end','why','res','past','wear'].forEach(x=>$('#'+x).hidden=x!==id);
+const show=id=>['home','ready','play','end','why','res','past','wear','drills'].forEach(x=>$('#'+x).hidden=x!==id);
 function fit(el,max){const w=el.clientWidth-36;el.querySelectorAll('span').forEach(s=>{if(s.classList.contains('s'))return;s.style.fontSize='100px';s.style.position='absolute';const z=w/s.getBoundingClientRect().width*100;s.style.position='';s.style.fontSize=Math.min(z,max)+'px'})}
-let prize=null;
-function win(){clock();shown=lives();prize=null;phase='end';firsts=store.get();practice=firsts[k]!=null;if(!practice){firsts[k]={l:shown,t:Math.floor(time),w:wrong,a:first};store.put(firsts);if(TEST)prize=days.add((days.get().last??-1)+1);else if(openedOn===k)prize=days.add(k);if(prize)dress(prize.id)}forget(k);render()}
+let prize=null,hadBest=null;
+function win(){clock();shown=lives();prize=null;phase='end';firsts=store.get();if(isDrill(k)){hadBest=bests.add(k,Math.floor(time));return render()}practice=firsts[k]!=null;if(!practice){firsts[k]={l:shown,t:Math.floor(time),w:wrong,a:first};store.put(firsts);if(TEST)days.add((days.get().last??-1)+1);else if(openedOn===k)days.add(k);prize=OUTFITS.find(x=>x.need&&x.need===played())||null;if(prize)dress(prize.id)}forget(k);render()}
 // after a case: today's, if it's still waiting, or your results, or more past cases
 const solved=i=>firsts[i]!=null,waiting=()=>daily()>=0&&!solved(daily());
-const onward=()=>k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>ready(daily(),()=>{phase='end';render()})]:['Past cases',()=>past()];
+const onward=()=>isDrill(k)?k-DRILL+1<PRACTICE.length?['Next one',()=>ready(k+1,drills)]:['Practice',()=>drills()]:k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>ready(daily(),()=>{phase='end';render()})]:['Past cases',()=>past()];
 const LINK='https://mushfichowdhury.github.io/curiosity-killed-the-cat/',touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
 // phones get their own share menu; everything else copies
 async function send(b,text){
@@ -363,10 +365,11 @@ const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i
 function render(){
   const f=firsts[k],c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/),E=$('#end'),[word,go]=onward();show('end');
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
-  <div class="cat" id="ec"></div><div class="links"><button id="mr">${k===daily()?'Past cases':'My results'}</button><button id="how">Clues explained</button></div>
-  <div class="body"><div class="n">Solved in ${mmss(time)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run. Your first go, <b>${f.t!=null?mmss(f.t):left(f.l)}</b>, is the one that counts.`:`Satisfaction brought him back with <b>${left(shown)}</b>${wrong?` and ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:', first try'}.`}${!practice&&(openedOn===k||TEST)&&days.run()>1?` ${days.run()} days in a row!`:''}${prize?` <b>Sirius earned a ${prize.name.toLowerCase()}!</b>`:''}<b id="vs"></b></p>
-  <div class="two"><button class="go" id="share">${touch?'Share':'Copy'} my score</button><button class="go alt" id="next">${word}</button></div></div>`;
-  catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14-(wearing?16:0))/3/.9));
+  <div class="cat" id="ec"></div><div class="links"><button id="mr">${isDrill(k)?'All practice':k===daily()?'Past cases':'My results'}</button><button id="how">Clues explained</button></div>
+  <div class="body"><div class="n">Solved in ${mmss(time)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${isDrill(k)?`${left(shown)[0].toUpperCase()+left(shown).slice(1)}${wrong?`, with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:', first try'}. ${hadBest==null?'Just practice, so it doesn’t count.':Math.floor(time)<hadBest?`<b>Your best yet!</b> It was ${mmss(hadBest)}.`:`Your best is <b>${mmss(hadBest)}</b>.`}`:practice?`Practice run. Your first go, <b>${f.t!=null?mmss(f.t):left(f.l)}</b>, is the one that counts.`:`Satisfaction brought him back with <b>${left(shown)}</b>${wrong?` and ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:', first try'}.`}${!practice&&(openedOn===k||TEST)&&days.run()>1?` ${days.run()} days in a row!`:''}${prize?` <b>Sirius earned a ${prize.name.toLowerCase()}!</b>`:''}<b id="vs"></b></p>
+  <div class="two">${isDrill(k)?`<button class="go" id="next">${word}</button><button class="go alt" id="again">Try again</button>`:`<button class="go" id="share">${touch?'Share':'Copy'} my score</button><button class="go alt" id="next">${word}</button>`}</div></div>`;
+  catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#end #cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14-(wearing?16:0))/3/.9));
+  if(isDrill(k)){$('#again').onclick=()=>start(k);$('#next').onclick=go;$('#how').onclick=()=>why(k,()=>{phase='end';render()});$('#mr').onclick=()=>drills();return}
   let cmp='';$('#share').onclick=e=>send(e.currentTarget,brag(k,cmp));
   if(!practice){const at=k;rank(k).then(o=>{cmp=compare(o);const v=$('#vs');if(cmp&&v&&k===at)v.textContent=` ${cmp}.`})}
   $('#next').onclick=go;$('#how').onclick=()=>why(k,()=>{phase='end';render()});
@@ -374,20 +377,23 @@ function render(){
 // the clues again, with what each phrase meant filled in
 let redo=()=>{};
 // the clock waits for Start, and so do the clues. A case already under way goes straight back in.
-function ready(i,back=home){firsts=store.get();if(!solved(i)&&saved.get()[i])return start(i);phase='ready';redo=()=>ready(i,back);show('ready');const n=CASES[i].w.length;
-  $('#ready').innerHTML=`<div id="cover"><span class="s">${dateOf(i)}</span><span>CASE ${i+1}</span></div><div class="cat" id="yc"></div><div class="links"><button id="yb">Back</button></div>
-  <div class="body"><h2>${['','','','Three','Four'][n]} suspects. One dead cat.</h2><p>Clues never name anyone. Work out who and what they mean, then tap the things that go together.</p><p><b>The clock starts when you do.</b></p><button class="go" id="yes">Start</button></div>`;
-  catSvg($('#yc'),{mood:'wide'});const cv=$('#ready #cover');fit(cv,Math.min(190,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.2-14-(wearing?16:0))/.9));$('#yb').onclick=back;$('#yes').onclick=()=>start(i)}
-function why(i,back){phase='why';redo=()=>why(i,back);show('why');const c=CASES[i],n=c.c.length;
+function ready(i,back=home){firsts=store.get();if(!solved(i)&&saved.get()[i])return start(i);phase='ready';redo=()=>ready(i,back);show('ready');const n=caseAt(i).w.length,dr=isDrill(i);
+  $('#ready').innerHTML=`<div id="cover"><span class="s">${dr?'Practice':dateOf(i)}</span><span>CASE ${dr?i-DRILL+1:i+1}</span></div><div class="cat" id="yc"></div><div class="links"><button id="yb">Back</button></div>
+  <div class="body"><h2>${['','','','Three','Four'][n]} suspects. One dead cat.</h2><p>Clues never name anyone. Work out who and what they mean, then tap the things that go together.</p><p><b>${dr?'Take your time. This one’s just for practice.':'The clock starts when you do.'}</b></p><button class="go" id="yes">Start</button></div>`;
+  catSvg($('#yc'),{mood:'wide'});const cv=$('#ready #cover');fit(cv,Math.min(190,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.2-14-(wearing?16:0))/.9));$('#yb').onclick=()=>back();$('#yes').onclick=()=>start(i)}
+function why(i,back){phase='why';redo=()=>why(i,back);show('why');const c=caseAt(i),n=c.c.length;
   $('#why').innerHTML=`<h2>What the clues meant</h2><div class="strips">${c.c.map((x,j)=>`<p class="${j===n-1?'end':''}">${x.replace(/\{(.*?)\}/g,'<mark>$1</mark>')}</p>`).join('')}</div><div class="cat" id="wc"></div><div class="body"><button class="go" id="wb">Back</button></div>`;
-  catSvg($('#wc'),{mood:'wide',lost:9-(firsts[i]?.l??9)});$('#wb').onclick=back}
+  catSvg($('#wc'),{mood:'wide',lost:9-(firsts[i]?.l??9)});$('#wb').onclick=()=>back()}
 function past(back=home){phase='past';firsts=store.get();redo=()=>past(back);const open=saved.get(),top=TEST?CASES.length:Math.min(today(),CASES.length);show('past');
   $('#past').innerHTML=`<h2>Past cases</h2><p class="sub">Play any you missed. They don’t count towards your streak.</p><div class="strips">${[...Array(top).keys()].reverse().map(i=>{const f=firsts[i];return`<button class="${f?'done':''}" data-i="${i}"><b>${i+1}</b><span>${dateOf(i)}</span><em>${f?f.t!=null?mmss(f.t):left(f.l):open[i]?'Unfinished':'Play'}</em></button>`}).join('')}</div><div class="cat" id="pac"></div><div class="body"><button class="go" id="pab">Back</button></div>`;
-  catSvg($('#pac'),{mood:'wide'});$('#past .strips').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;solved(i)?results(i):ready(i,()=>past(back))}};$('#pab').onclick=back}
+  catSvg($('#pac'),{mood:'wide'});$('#past .strips').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;solved(i)?results(i):ready(i,()=>past(back))}};$('#pab').onclick=()=>back()}
+function drills(back=home){phase='drills';redo=()=>drills(back);const o=bests.get();show('drills');
+  $('#drills').innerHTML=`<h2>Practice</h2><p class="sub">Ten cases to warm up on. They start easy, and none of them count.</p><div class="strips">${PRACTICE.map((c,i)=>`<button class="${o[i]!=null?'done':''}" data-i="${i}"><b>${i+1}</b><span>${c.w.length===3?'Three':'Four'} suspects</span><em>${o[i]!=null?mmss(o[i]):'Play'}</em></button>`).join('')}</div><div class="cat" id="dc"></div><div class="body"><button class="go" id="db">Back</button></div>`;
+  catSvg($('#dc'),{mood:'wide'});$('#drills .strips').onclick=e=>{const b=e.target.closest('button');if(b)ready(DRILL+ +b.dataset.i,()=>drills(back))};$('#db').onclick=()=>back()}
 function closet(back=home){phase='wear';redo=()=>closet(back);show('wear');
-  $('#wear').innerHTML=`<h2>Sirius’s outfits</h2><p class="sub">Solve the daily case several days in a row to earn them. Your best streak is ${days.best()}.</p><div class="tiles">${OUTFITS.map(x=>`<button data-id="${x.id}" class="${owned(x)?'':'locked'}" ${x.id===wearing?'aria-pressed="true"':''} ${owned(x)?'':'aria-disabled="true"'}><div class="cat"></div><b>${x.name}</b><small>${x.id===wearing?'Wearing it':owned(x)?'Put it on':`${x.days} days in a row`}</small></button>`).join('')}</div><div class="body flat"><button class="go" id="cb">Done</button></div>`;
+  $('#wear').innerHTML=`<h2>Sirius’s outfits</h2><p class="sub">${(n=>{const x=OUTFITS.find(x=>x.need>n);return`You’ve solved ${n} ${n===1?'case':'cases'}. ${x?`${x.need-n} more for the ${x.name.toLowerCase()}.`:'You’ve earned them all!'}`})(played())}</p><div class="tiles">${OUTFITS.map(x=>`<button data-id="${x.id}" class="${owned(x)?'':'locked'}" ${x.id===wearing?'aria-pressed="true"':''} ${owned(x)?'':'aria-disabled="true"'}><div class="cat"></div><b>${x.name}</b><small>${x.id===wearing?'Wearing it':owned(x)?'Put it on':`Solve ${x.need} cases`}</small></button>`).join('')}</div><div class="body flat"><button class="go" id="cb">Done</button></div>`;
   document.querySelectorAll('#wear .cat').forEach((e,j)=>catSvg(e,{mood:owned(OUTFITS[j])?'':'happy',wear:OUTFITS[j].id}));
-  $('#wear .tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('locked')){dress(b.dataset.id);closet(back)}};$('#cb').onclick=back}
+  $('#wear .tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('locked')){dress(b.dataset.id);closet(back)}};$('#cb').onclick=()=>back()}
 /* One case at a time: how long it took, and a bar for everyone's times with Sirius on yours. */
 let seen=0;
 function results(i=seen){phase='res';redo=()=>results(i);firsts=store.get();seen=i;
@@ -409,7 +415,7 @@ function bars(o,f,note){const e=$('#bars'),mine=f.t==null?-1:Math.min(9,Math.flo
   if(o){e.setAttribute('role','img');e.setAttribute('aria-label',`Chart of how long ${o.players} ${o.players===1?'player':'players'} took. You took ${mmss(f.t)}. The typical time is ${mmss(o.mid)}.`)}}
 /* The title: three lines, all exactly the same width, each sized from its real ink edges. */
 function title(){const c=document.createElement('canvas').getContext('2d');c.font='900 100px Lond,Impact,sans-serif';
-  return['CURIOSITY','KILLED','THE CAT'].map(t=>{const m=c.measureText(t),l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;return{t,l,w:r-l,up:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}})}
+  return['WHO KILLED','SIRIUS','THE CAT?'].map(t=>{const m=c.measureText(t),l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;return{t,l,w:r-l,up:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}})}
 // a result picture for posting; it never shows who did it
 async function picture(f,i,cmp){
   await document.fonts.ready;const W=1080,H=1350,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;x.fillStyle='#ffc527';x.fillRect(0,0,W,H);x.fillStyle=K;
@@ -454,7 +460,7 @@ async function demo(){
 function home(){phase='home';firsts=store.get();redo=home;show('home');const n=daily(),new_=!Object.keys(firsts).length,on=waiting();
   $('#pitch').innerHTML=on?'Work out <b>who killed Sirius, with what and where.</b> Be quick: his nine lives slip away while you think.':n<0?'<b>No case today.</b> More are on the way. Until then, try one you missed.':`You solved today’s case. <b>Next one in <span class="cd">${untilNext()}</span></b>`;
   const st=$('#start');st.textContent=on?new_?'Open today’s case':'Today’s case':n<0?'Past cases':'My results';st.onclick=()=>on?ready(n):n<0?past():results(n);
-  const two=!new_&&n>=0;$('#hpast').hidden=!two;$('#hb').classList.toggle('solo',!two);$('#hpast').onclick=()=>past();$('#hwear').hidden=new_&&!TEST;$('#hwear').onclick=()=>closet();
+  const two=!new_&&n>=0;$('#hpast').hidden=!two;$('#hb').classList.toggle('solo',!two);$('#hpast').onclick=()=>past();$('#hwear').hidden=new_&&!TEST;$('#hwear').onclick=()=>closet();$('#hdrill').onclick=()=>drills();
   catSvg($('#hc'),{mood:'wide'});
   // the clue strip only takes the room its longest demo clue needs; the title gets the rest
   const dc=$('#dclue');dc.style.minHeight='0';dc.style.minHeight=Math.max(...DEMO.steps.map(x=>{dc.innerHTML=`<span>${x.t}</span>`;return dc.offsetHeight}))+'px';dc.innerHTML='';

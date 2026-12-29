@@ -8,6 +8,18 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 - [ ] Decide whether to keep test mode (`?test`), which has the "Skip case" button. Regular players never see it.
 
+## If the new title stays
+
+The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab, link preview and shared picture already use it. If it's a keeper, rename the rest:
+
+- [ ] The first line of the shared score, which still says "Curiosity Killed the Cat, case 7"
+- [ ] The file name of the shared picture (`curiosity-case-7.png`)
+- [ ] The heading in `README.md`
+- [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and sharing) and in `README.md`.
+- [ ] The Supabase project name (only visible to us)
+
+Leave the `cktc-` names in the code alone. They're where players' progress is saved, so changing them would wipe it.
+
 ## Daily play
 
 - [x] **A new case every day** at each player's own midnight, with a countdown. Cases are written up to January 27, 2027.
@@ -16,7 +28,8 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 - [x] **Every case is checked by code:** exactly one solution, and no clue that can be ignored.
 - [x] **Streaks.** Days in a row with that day's own case solved.
 - [x] **Past cases,** which don't extend a streak.
-- [x] **Outfits for Sirius** at 3, 7, 14, 30 and 100 days in a row.
+- [x] **Outfits for Sirius** at 3, 7, 14, 30 and 100 cases solved. Today's and past cases count. Practice and replays don't.
+- [x] **Practice mode:** ten extra cases that never count toward scores, streaks or outfits.
 - [x] **Titles** for your time, **petting Sirius,** and who everyone accused first.
 
 ## Competing

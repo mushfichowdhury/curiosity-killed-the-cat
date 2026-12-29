@@ -6,7 +6,7 @@ A murder mystery you solve with yarn. The clues never name anyone, so work out w
 
 Sirius has nine lives, and they slip away while you think. You're scored on how fast you solve it, and you can see how your time compares with everyone else's.
 
-There's a new case every day at midnight, wherever you are. The game is `index.html` and the cases are in `cases.js`. The three pictures are the icons and the preview shown when the link is shared. There is nothing to install or build.
+There's a new case every day at midnight, wherever you are. There are also ten practice cases that don't count. The game is `index.html` and the cases are in `cases.js`. The three pictures are the icons and the preview shown when the link is shared. There is nothing to install or build.
 
 What's planned, and what to remove before launch: [FUTURE.md](FUTURE.md)
 
