@@ -357,7 +357,9 @@ async function send(b,text){
   if(touch)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
   let ok=true;try{await navigator.clipboard.writeText(text)}catch(_){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
   const was=b.dataset.t??=b.textContent;b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent=was,1600)}
-const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${f.t!=null?titleFor(f)[1]+': ':''}${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}\n${cats(f.l)}\n${cmp?cmp+'\n':''}Can you beat it?\n${LINK}`};
+// what gets shared: the time first, and how it compares only when that's worth showing off
+const boast=cmp=>/^Faster|astest/.test(cmp||'')?cmp:'',headline=f=>f.t!=null?`Solved in ${mmss(f.t)}`:left(f.l);
+const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${headline(f)}${f.t!=null?` (${titleFor(f)[1]})`:''}\n${cats(f.l)}\n${boast(cmp)?boast(cmp)+'\n':''}Can you beat it?\n${LINK}`};
 function render(){
   const f=firsts[k],c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/),E=$('#end'),[word,go]=onward();show('end');
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
@@ -397,9 +399,9 @@ function results(i=seen){phase='res';redo=()=>results(i);firsts=store.get();seen
   <div class="two">${waiting()?`<button class="go" id="rt">Today’s case</button><button class="go alt" id="rs">${touch?'Share':'Copy'} my score</button>`:`<button class="go" id="rs">${touch?'Share':'Copy'} my score</button><button class="go alt" id="pic">${touch?'Share':'Save'} picture</button>`}</div></div>`;
   catSvg($('#rc'),{mood:'happy',lost:9-f.l});const cv=$('#res #cover');fit(cv,Math.min(150,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*2.3-14)/.9));
   $('#rp').onclick=()=>past(()=>results(i));$('#rh').onclick=()=>why(i,()=>results(i));if(waiting())$('#rt').onclick=()=>ready(daily(),()=>results(i));
-  let cmp='';if(f.t!=null){bars(null,f,'');Promise.resolve(rank(i)).then(o=>{if(phase!=='res'||seen!==i)return;cmp=compare(o);$('#cmp').textContent=cmp;$('#who').textContent=gossip(o,i);bars(o&&o.bins?o:null,f,o&&o.bins?'':'Everyone else’s times can’t be loaded right now.')})}
+  const got=Promise.resolve(f.t!=null?rank(i):null);let cmp='';if(f.t!=null){bars(null,f,'');got.then(o=>{if(phase!=='res'||seen!==i)return;cmp=compare(o);$('#cmp').textContent=cmp;$('#who').textContent=gossip(o,i);bars(o&&o.bins?o:null,f,o&&o.bins?'':'Everyone else’s times can’t be loaded right now.')})}
   $('#rs').onclick=e=>send(e.currentTarget,brag(i,cmp));
-  if(waiting())return;const file=picture(f,i).catch(()=>null);$('#pic').onclick=async e=>{const b=e.currentTarget,x=await file;if(!x)return b.textContent='Couldn’t make it';
+  if(waiting())return;const file=got.then(o=>picture(f,i,compare(o))).catch(()=>null);$('#pic').onclick=async e=>{const b=e.currentTarget,x=await file;if(!x)return b.textContent='Couldn’t make it';
     if(touch&&navigator.canShare&&navigator.canShare({files:[x]}))try{return await navigator.share({files:[x]})}catch(e){if(e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}
 function bars(o,f,note){const e=$('#bars'),mine=f.t==null?-1:Math.min(9,Math.floor(f.t/30)),c=o?o.bins:Array(10).fill(0),top=Math.max(1,...c);
@@ -409,14 +411,14 @@ function bars(o,f,note){const e=$('#bars'),mine=f.t==null?-1:Math.min(9,Math.flo
 function title(){const c=document.createElement('canvas').getContext('2d');c.font='900 100px Lond,Impact,sans-serif';
   return['CURIOSITY','KILLED','THE CAT'].map(t=>{const m=c.measureText(t),l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;return{t,l,w:r-l,up:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}})}
 // a result picture for posting; it never shows who did it
-async function picture(f,i){
+async function picture(f,i,cmp){
   await document.fonts.ready;const W=1080,H=1350,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;x.fillStyle='#ffc527';x.fillRect(0,0,W,H);x.fillStyle=K;
   const w=640;let y=50;title().forEach(o=>{const z=w/o.w;x.font=`900 ${z*100}px Lond,Impact,sans-serif`;x.fillText(o.t,(W-w)/2-o.l*z,y+o.up*z);y+=o.h*z+14});
   const img=async svg=>{const i=new Image;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();return i},d=document.createElement('div');
   catSvg(d,{mood:'happy',lost:9-f.l});const hill=W*128/390,top=1000-hill;x.drawImage(await img(d.innerHTML.replace('viewBox="0 0 390 128"',`viewBox="0 -32 390 160" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${hill*1.25}"`)),0,top-hill/4,W,hill*1.25);
-  x.fillRect(0,998,W,H-998);x.textAlign='center';x.fillStyle='#ffc527';x.font='900 150px Lond,Impact,sans-serif';x.fillText(left(f.l),W/2,1124);
+  x.fillRect(0,998,W,H-998);x.textAlign='center';x.fillStyle='#ffc527';let z=150;do x.font=`900 ${z}px Lond,Impact,sans-serif`;while(x.measureText(headline(f)).width>W-120&&(z-=4));x.fillText(headline(f),W/2,1124);
   for(let j=0;j<9;j++)x.drawImage(await img(pip(j<f.l,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="65" ')),W/2-9*37+j*74+5,1150,64,65);
-  x.fillStyle='#fff';x.font='400 52px Lond,Impact,sans-serif';x.fillText(f.t!=null?`${titleFor(f)[1]}: case ${i+1} in ${mmss(f.t)}`:`Case ${i+1}`,W/2,1272);x.font='600 34px Sofia,sans-serif';x.fillText(LINK.slice(8,-1),W/2,1320);
+  x.fillStyle='#fff';x.font='400 52px Lond,Impact,sans-serif';x.fillText(boast(cmp)?`Case ${i+1}: ${boast(cmp).replace(/^Faster/,'faster')}`:f.t!=null?`Case ${i+1}: ${titleFor(f)[1]}`:`Case ${i+1}`,W/2,1272);x.font='600 34px Sofia,sans-serif';x.fillText(LINK.slice(8,-1),W/2,1320);
   return new File([await new Promise(r=>cv.toBlob(r,'image/png'))],`curiosity-case-${i+1}.png`,{type:'image/png'})}
 /* The start-screen demo plays the real move: read a clue, work out what it means, tie the two together.
    It uses its own little case, so it never gives anything away. */
