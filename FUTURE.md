@@ -6,16 +6,18 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## Before launch
 
-- [ ] Delete the "Skip case" button (search `index.html` for `TODO remove before launch`)
+- [ ] Decide whether to keep test mode (`?test`), which has the "Skip case" button. Regular players never see it.
 
 ## Daily play
 
-- [ ] **A new case every day.** Everyone gets the same case on the same date. Aim for the size of cases 2 and 5: four suspects and about two minutes. Decide which time zone the day rolls over in.
-- [ ] **Move the cases into their own file,** so adding one doesn't touch the game code.
-- [ ] **Check every new case automatically** before it goes in: exactly one solution, and no clue that can be ignored.
-- [x] **Streaks.** Counts days in a row with a case solved. Once the game is daily, only that day's case should count.
-- [ ] **Past cases,** which don't extend a streak.
-- [ ] **Outfits for Sirius,** unlocked by streaks, the way Krillion unlocks new characters.
+- [x] **A new case every day** at each player's own midnight, with a countdown. Cases are written up to January 27, 2027.
+- [ ] **Write more cases** before then. Without one, the start screen says more are on the way.
+- [x] **The cases have their own file,** `cases.js`. New ones go at the end.
+- [x] **Every case is checked by code:** exactly one solution, and no clue that can be ignored.
+- [x] **Streaks.** Days in a row with that day's own case solved.
+- [x] **Past cases,** which don't extend a streak.
+- [x] **Outfits for Sirius** at 3, 7, 14, 30 and 100 days in a row.
+- [x] **Titles** for your time, **petting Sirius,** and who everyone accused first.
 
 ## Competing
 
