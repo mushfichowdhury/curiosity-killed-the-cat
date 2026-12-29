@@ -67,6 +67,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #clues button.x{background:none;color:#6d5313;text-decoration:line-through;box-shadow:inset 0 0 0 2px #d9a31a}
 #kb{padding:0 8px calc(8px + env(safe-area-inset-bottom))}
 #msg{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.15;padding:0 6px 4px;text-wrap:balance}
+#heads{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;font:400 18px/1 Lond,Impact,sans-serif;color:var(--y);padding-bottom:6px}
 #board{position:relative;height:calc(var(--n)*(var(--h) + 6px));--h:clamp(44px,6.9dvh,54px)}
 #board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .yarn{fill:none;stroke-width:5;stroke-linecap:round}
@@ -167,6 +168,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div id="skipbox"><button id="skip">Skip case</button></div>
   <div class="body" id="kb">
     <div id="msg" aria-live="polite"></div>
+    <div id="heads"><span>Who</span><span>What</span><span>Where</span></div>
     <div id="board"></div>
     <div class="act"><button id="side"></button><button id="main"></button></div>
   </div>
