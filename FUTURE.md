@@ -1,6 +1,6 @@
 # Future improvements
 
-Nothing here is built yet. The game works fine as a single page for now, so pick these up when they're needed.
+Unticked items aren't built yet. The game works fine as a single page for now, so pick these up when they're needed.
 
 **Decided:** this is a browser game only. There will never be an app.
 
@@ -21,7 +21,8 @@ Nothing here is built yet. The game works fine as a single page for now, so pick
 - [ ] **Shared leaderboard.** Needs a database. Supabase would cover it.
 - [ ] **Friends leaderboard** with an invite link.
 - [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For a public leaderboard, the server should hold the answer, time the case and work out the score.
-- [ ] **Close the reload loophole.** Reloading in the middle of a case restarts the clock, so the start time needs to be saved.
+- [x] **Close the reload loophole.** Done: the clock runs from when a case is first opened, even if the page is reloaded or closed.
+- [ ] **Stop second attempts.** A private window or cleared browser data still gives someone a fresh first try. Only a server with sign-in can really stop that.
 
 ## Accounts
 
