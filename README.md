@@ -6,6 +6,6 @@ A murder mystery you solve with yarn. The clues never name anyone, so work out w
 
 Sirius has nine lives, and they slip away while you think. Your score is how many he has left, and your time breaks ties.
 
-The whole game is `index.html`. There is nothing to install or build.
+The whole game is `index.html`. The three pictures are the icons and the preview shown when the link is shared. There is nothing to install or build.
 
 What's planned, and what to remove before launch: [FUTURE.md](FUTURE.md)

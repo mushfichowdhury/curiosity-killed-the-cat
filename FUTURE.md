@@ -2,7 +2,7 @@
 
 Unticked items aren't built yet. The game works fine as a single page for now, so pick these up when they're needed.
 
-**Decided:** this is a browser game only. There will never be an app.
+**Decided:** this is a browser game only. There will never be an app. Cases don't get harder through the week: each day is one case, all at about the same difficulty.
 
 ## Before launch
 
@@ -10,8 +10,7 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## Daily play
 
-- [ ] **A new case every day.** Everyone gets the same case on the same date. Decide which time zone the day rolls over in.
-- [ ] **Easy Monday to hard Sunday,** with a special victory for solving all seven. The weekly score is lives saved out of 63.
+- [ ] **A new case every day.** Everyone gets the same case on the same date. Aim for the size of cases 2 and 5: four suspects and about two minutes. Decide which time zone the day rolls over in.
 - [ ] **Move the cases into their own file,** so adding one doesn't touch the game code.
 - [ ] **Check every new case automatically** before it goes in: exactly one solution, and no clue that can be ignored.
 - [ ] **Streaks and past cases.** Replaying an old case shouldn't extend a streak.
@@ -19,6 +18,8 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 ## Competing
 
 - [ ] **Shared leaderboard,** ranked by lives left, then time. Needs a database. Supabase would cover it.
+- [ ] **"Faster than 80% of players"** after a solve. Needs the same database.
+- [x] **Stop guessing from paying off.** Done: a wrong accusation costs two lives and doesn't say what was wrong.
 - [ ] **Friends leaderboard** with an invite link.
 - [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For a public leaderboard, the server should hold the answer, time the case and work out the score.
 - [x] **Close the reload loophole.** Done: the clock runs from when a case is first opened, even if the page is reloaded or closed.
@@ -31,7 +32,9 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## Look and feel
 
-- [ ] Sirius's face as the browser tab and home screen icon
+- [x] Sirius's face as the browser tab and home screen icon, and a picture when the link is shared
+- [x] A results screen, and what each clue meant after a solve
+- [x] A share menu on phones, and a picture of the result
 - [ ] One fixed yarn color per suspect
 - [ ] A real video of the how-to-play demo, for sharing
 
