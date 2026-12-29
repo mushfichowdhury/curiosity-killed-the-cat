@@ -22,6 +22,7 @@ Leave the `cktc-` names in the code alone. They're where players' progress is sa
 ## Daily play
 
 - [x] **A new case every day** at each player's own midnight, with a countdown. Cases are written up to January 27, 2027.
+- [x] **Three suspects in every case, for now.** Four took too long. The page can still show four, and the old four-suspect cases are in this repo's history from 29 December 2026.
 - [ ] **Write more cases** before then. Without one, the start screen says more are on the way.
 - [x] **The cases have their own file,** `cases.js`. New ones go at the end.
 - [x] **Every case is checked by code:** exactly one solution, and no clue that can be ignored.
