@@ -2,6 +2,8 @@
 
 Nothing here is built yet. The game works fine as a single page for now, so pick these up when they're needed.
 
+**Decided:** this is a browser game only. There will never be an app.
+
 ## Before launch
 
 - [ ] Delete the "Skip case" button (search `index.html` for `TODO remove before launch`)
@@ -34,7 +36,6 @@ Nothing here is built yet. The game works fine as a single page for now, so pick
 
 ## Later
 
-- [ ] **App Store version** in React Native/Expo. The cases and scoring rules carry over, but the screens need rebuilding.
 - [ ] **Multiplayer:** race friends on the same case
 - [ ] **Extra case packs** or ads, if it ever needs to pay for itself
 
