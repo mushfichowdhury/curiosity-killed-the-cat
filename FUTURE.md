@@ -17,8 +17,8 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## Competing
 
-- [ ] **Shared leaderboard,** ranked by lives left, then time. Needs a database. Supabase would cover it.
-- [ ] **"Faster than 80% of players"** after a solve. Needs the same database.
+- [ ] **Shared leaderboard,** ranked by lives left, then time. The Supabase database is ready for it.
+- [x] **"Better than 80% of players"** after a solve. Done, in Supabase (see `database.sql`).
 - [x] **Stop guessing from paying off.** Done: a wrong accusation costs two lives and doesn't say what was wrong.
 - [ ] **Friends leaderboard** with an invite link.
 - [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For a public leaderboard, the server should hold the answer, time the case and work out the score.

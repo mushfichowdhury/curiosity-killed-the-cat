@@ -179,6 +179,18 @@ const CASES=[
    15 seconds to read, then it drains, fast at first and slower later. A wrong accusation takes two lives and doesn't say what was wrong,
    so guessing never beats working it out. Never below one life. */
 const READ=15,WRONG=200,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
+/* How you compare with everyone else. Only the live site sends results: a random id for this browser, the case, lives, time and wrong accusations.
+   The key below is meant to be public. The database only accepts a first result and answers with where it ranks. */
+const DB='https://dscdqndmmglbbofpuciy.supabase.co/rest/v1/rpc/submit_result',KEY='sb_publishable_2u1vL5aA_ANVGOICtRtppw_Lt3_lXVs';
+async function rank(i){
+  const f=firsts[i];if(!f||f.t==null||location.hostname!=='mushfichowdhury.github.io')return null;
+  try{let me=localStorage.getItem('cktc-player');if(!me){me=crypto.randomUUID();localStorage.setItem('cktc-player',me)}
+    const x=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_case:`case-${i+1}`,p_player:me,p_lives:f.l,p_secs:f.t,p_wrong:f.w||0}),signal:AbortSignal.timeout(8000)});
+    if(!x.ok)return null;const o=await x.json();const all=store.get();if(all[i]&&!all[i].s){all[i].s=1;store.put(all);if(firsts[i])firsts[i].s=1}return o}catch(_){return null}}
+const nth=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+function standing(o){if(!o||o.players<2)return'You’re the first to solve this one.';
+  if(o.players<10)return`<b>${nth(o.rank)} of ${o.players} players</b> so far.`;
+  return o.beat>=50?`<b>Better than ${o.beat}% of players.</b>`:`${o.players.toLocaleString('en-US')} players have solved this one.`}
 // First results: {case: {l: lives left, t: seconds, w: wrong accusations}}. Older ones were saved as points, with no time.
 const store={get(){try{const o=JSON.parse(localStorage.getItem('cktc-first')||'{}')||{};for(const i in o)if(typeof o[i]==='number')o[i]={l:Math.ceil(o[i]/100)};return o}catch(_){return{}}},put(o){try{localStorage.setItem('cktc-first',JSON.stringify(o))}catch(_){}}};
 let firsts=store.get();
@@ -310,10 +322,11 @@ function render(){
   const f=firsts[k],c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/),E=$('#end'),[word,go]=onward();show('end');
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
   <div class="cat" id="ec"></div><div class="links"><button id="pic">${touch?'Share picture':'Save picture'}</button><button id="how">Clues explained</button></div>
-  <div class="body"><div class="n">${left(shown)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first go, <b>${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}</p>
+  <div class="body"><div class="n">${left(shown)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first go, <b>${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}<span id="vs"></span></p>
   <div class="two"><button class="go" id="share">${touch?'Share':'Copy'} my score</button><button class="go alt" id="next">${word}</button></div></div>`;
   catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14)/3/.9));
   $('#share').onclick=e=>send(e.currentTarget,`Curiosity Killed the Cat, case ${k+1}\n${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}\n${cats(f.l)}\nCan you beat it?\n${LINK}`);
+  if(!practice){const at=k;rank(k).then(o=>{const v=$('#vs');if(o&&v&&k===at)v.innerHTML=' '+standing(o)})}
   $('#next').onclick=go;$('#how').onclick=why;
   const file=picture(f).catch(()=>null);$('#pic').onclick=async e=>{const b=e.currentTarget,x=await file;if(!x)return b.textContent='Couldn’t make it';
     if(touch&&navigator.canShare&&navigator.canShare({files:[x]}))try{return await navigator.share({files:[x]})}catch(e){if(e.name==='AbortError')return}
@@ -390,6 +403,8 @@ $('#mine').hidden=n<0||!any;$('#hb').classList.toggle('solo',n<0||!any);$('#mine
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phase==='home')home();else if(phase==='end')render();else if(phase==='why')why();else if(phase==='res')results();else{board();squeeze();look()}},120)});
 document.fonts.ready.then(()=>phase==='home'?home():phase==='play'&&draw());
 // a case left half finished opens straight back up
+// anything solved while offline is sent next time
+Object.keys(firsts).forEach(i=>{if(CASES[i]&&!firsts[i].s)rank(+i)});
 const undone=Object.entries(saved.get()).filter(([i,o])=>CASES[i]&&o&&o.t0>0&&firsts[i]==null).sort((a,b)=>b[1].t0-a[1].t0)[0];
 undone?start(+undone[0]):home();
 </script>
