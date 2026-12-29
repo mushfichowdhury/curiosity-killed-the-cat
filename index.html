@@ -59,7 +59,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #lives{margin-left:auto}#lives svg{width:21px;height:21px}
 #top span{white-space:nowrap}#pts{font-weight:900;font-size:30px;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
 #nine{justify-content:center;gap:4px;margin:6px 0 2px}#nine svg{width:28px;height:28px}
-#end .n{font:900 72px/.86 Lond,Impact,sans-serif;color:var(--y)}#end .n small{font-size:26px;font-weight:400;color:#fff}
+#end .n{white-space:nowrap;font:900 clamp(48px,15.4vw,66px)/.9 Lond,Impact,sans-serif;color:var(--y)}#end .n small{font-size:26px;font-weight:400;color:#fff}
 #clues{flex:1;min-height:0;padding:9px 14px 4px;display:flex;flex-direction:column;justify-content:center;gap:5px}
 #clues button{background:var(--w);padding:8px 12px 9px;font-size:calc(19px*var(--q,1));line-height:1.16;font-weight:550;text-wrap:pretty;width:100%}
 #clues button:nth-child(odd){transform:rotate(.25deg)}#clues button:nth-child(even){transform:rotate(-.3deg)}
@@ -137,7 +137,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 @media(max-width:370px){#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
 @media(max-width:350px){.chip{font-size:17px}.two .go{font-size:21px}.act button{font-size:20px}}
 @media(max-height:720px){#app{--ch:84px}#home{--ch:66px}#home p{margin-bottom:0}#demo{margin-bottom:9px}#dclue{margin-top:7px}#home .go{margin-top:12px}#home .body{padding-top:2px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
-@media(max-height:620px){#why{--ch:38px}#why p{font-size:16px;padding:5px 10px 6px;line-height:1.24}#why .strips{gap:4px}#why h2{padding:10px 12px 4px}#res{--ch:46px}.stats{margin:2px 0 7px}.stats b{font-size:23px}#res .title b{font-size:23px}#res .title,#res p{font-size:15px}#res .next{font-size:16px;margin-bottom:6px}#past h2,#wear h2{padding:10px 12px 2px}.sub{padding:0 12px 6px;font-size:16px}#past{--ch:38px}#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:50px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
+@media(max-height:620px){#why{--ch:38px}#why p{font-size:16px;padding:5px 10px 6px;line-height:1.24}#why .strips{gap:4px}#why h2{padding:10px 12px 4px}#res{--ch:46px}.stats{margin:2px 0 7px}.stats b{font-size:23px}#res .title b{font-size:23px}#res .title,#res p{font-size:15px}#res .next{font-size:16px;margin-bottom:6px}#past h2,#wear h2{padding:10px 12px 2px}.sub{padding:0 12px 6px;font-size:16px}#past{--ch:38px}#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:50px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
 @media(min-height:820px){#app{--ch:138px}#clues button{font-size:calc(20px*var(--q,1));padding:10px 14px 11px}#clues{gap:7px}}
 </style>
 </head>
@@ -351,7 +351,7 @@ function win(){clock();shown=lives();prize=null;phase='end';firsts=store.get();p
 // after a case: today's, if it's still waiting, or your results, or more past cases
 const solved=i=>firsts[i]!=null,waiting=()=>daily()>=0&&!solved(daily());
 const onward=()=>k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>ready(daily(),()=>{phase='end';render()})]:['Past cases',()=>past()];
-const LINK='https://mushfichowdhury.github.io/curiosity-killed-the-cat/',touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches,cats=l=>'🐈‍⬛'.repeat(l)+'👻'.repeat(9-l);
+const LINK='https://mushfichowdhury.github.io/curiosity-killed-the-cat/',touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
 // phones get their own share menu; everything else copies
 async function send(b,text){
   if(touch)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
@@ -359,12 +359,12 @@ async function send(b,text){
   const was=b.dataset.t??=b.textContent;b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent=was,1600)}
 // what gets shared: the time first, and how it compares only when that's worth showing off
 const boast=cmp=>/^Faster|astest/.test(cmp||'')?cmp:'',headline=f=>f.t!=null?`Solved in ${mmss(f.t)}`:left(f.l);
-const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${headline(f)}${f.t!=null?` (${titleFor(f)[1]})`:''}\n${cats(f.l)}\n${boast(cmp)?boast(cmp)+'\n':''}Can you beat it?\n${LINK}`};
+const brag=(i,cmp)=>{const f=firsts[i];return`Curiosity Killed the Cat, case ${i+1}\n${headline(f)}${f.t!=null?` (${titleFor(f)[1]})`:''}\n${boast(cmp)?boast(cmp)+'\n':''}${LINK}`};
 function render(){
   const f=firsts[k],c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/),E=$('#end'),[word,go]=onward();show('end');
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
   <div class="cat" id="ec"></div><div class="links"><button id="mr">${k===daily()?'Past cases':'My results'}</button><button id="how">Clues explained</button></div>
-  <div class="body"><div class="n">${left(shown)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first go, <b>${left(f.l)}${f.t!=null?` in ${mmss(f.t)}`:''}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}${!practice&&(openedOn===k||TEST)&&days.run()>1?` ${days.run()} days in a row!`:''}${prize?` <b>Sirius earned a ${prize.name.toLowerCase()}!</b>`:''}<b id="vs"></b></p>
+  <div class="body"><div class="n">Solved in ${mmss(time)}</div><div id="nine" aria-hidden="true">${pips(shown,1)}</div><p>${practice?`Practice run. Your first go, <b>${f.t!=null?mmss(f.t):left(f.l)}</b>, is the one that counts.`:`Satisfaction brought him back with <b>${left(shown)}</b>${wrong?` and ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:', first try'}.`}${!practice&&(openedOn===k||TEST)&&days.run()>1?` ${days.run()} days in a row!`:''}${prize?` <b>Sirius earned a ${prize.name.toLowerCase()}!</b>`:''}<b id="vs"></b></p>
   <div class="two"><button class="go" id="share">${touch?'Share':'Copy'} my score</button><button class="go alt" id="next">${word}</button></div></div>`;
   catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14-(wearing?16:0))/3/.9));
   let cmp='';$('#share').onclick=e=>send(e.currentTarget,brag(k,cmp));
@@ -416,9 +416,8 @@ async function picture(f,i,cmp){
   const w=640;let y=50;title().forEach(o=>{const z=w/o.w;x.font=`900 ${z*100}px Lond,Impact,sans-serif`;x.fillText(o.t,(W-w)/2-o.l*z,y+o.up*z);y+=o.h*z+14});
   const img=async svg=>{const i=new Image;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();return i},d=document.createElement('div');
   catSvg(d,{mood:'happy',lost:9-f.l});const hill=W*128/390,top=1000-hill;x.drawImage(await img(d.innerHTML.replace('viewBox="0 0 390 128"',`viewBox="0 -32 390 160" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${hill*1.25}"`)),0,top-hill/4,W,hill*1.25);
-  x.fillRect(0,998,W,H-998);x.textAlign='center';x.fillStyle='#ffc527';let z=150;do x.font=`900 ${z}px Lond,Impact,sans-serif`;while(x.measureText(headline(f)).width>W-120&&(z-=4));x.fillText(headline(f),W/2,1124);
-  for(let j=0;j<9;j++)x.drawImage(await img(pip(j<f.l,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="65" ')),W/2-9*37+j*74+5,1150,64,65);
-  x.fillStyle='#fff';x.font='400 52px Lond,Impact,sans-serif';x.fillText(boast(cmp)?`Case ${i+1}: ${boast(cmp).replace(/^Faster/,'faster')}`:f.t!=null?`Case ${i+1}: ${titleFor(f)[1]}`:`Case ${i+1}`,W/2,1272);x.font='600 34px Sofia,sans-serif';x.fillText(LINK.slice(8,-1),W/2,1320);
+  x.fillRect(0,998,W,H-998);x.textAlign='center';x.fillStyle='#ffc527';let z=150;do x.font=`900 ${z}px Lond,Impact,sans-serif`;while(x.measureText(headline(f)).width>W-120&&(z-=4));x.fillText(headline(f),W/2,1150);
+  x.fillStyle='#fff';x.font='400 56px Lond,Impact,sans-serif';x.fillText(boast(cmp)?`Case ${i+1}: ${boast(cmp).replace(/^Faster/,'faster')}`:f.t!=null?`Case ${i+1}: ${titleFor(f)[1]}`:`Case ${i+1}`,W/2,1230);x.font='600 34px Sofia,sans-serif';x.fillText(LINK.slice(8,-1),W/2,1300);
   return new File([await new Promise(r=>cv.toBlob(r,'image/png'))],`curiosity-case-${i+1}.png`,{type:'image/png'})}
 /* The start-screen demo plays the real move: read a clue, work out what it means, tie the two together.
    It uses its own little case, so it never gives anything away. */
