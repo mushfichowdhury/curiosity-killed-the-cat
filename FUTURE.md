@@ -26,6 +26,7 @@ Leave the `cktc-` names in the code alone. They're where players' progress is sa
 - [x] **The cases have their own file,** `cases.js`. New ones go at the end.
 - [x] **Every case is checked by code:** exactly one solution, and no clue that can be ignored.
 - [x] **No "too obvious" pairs.** Don't put two things in a case that seem to belong together (an icicle and the North Pole, King Kong and the Empire State Building) unless a clue says outright where one of them goes. Code can't check this, so read new cases for it.
+- [x] **No tricky groups.** When a clue says "in Europe" or "in a city", it should be obvious which places count and which don't. No Reykjavik or Moscow for Europe, for example.
 - [x] **Streaks.** Days in a row with that day's own case solved.
 - [x] **Past cases,** which don't extend a streak.
 - [x] **Outfits for Sirius** at 3, 7, 14, 30 and 100 cases solved. Today's and past cases count. Practice and replays don't.
