@@ -111,6 +111,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:1.1;color:#cfc6bb;margin:4px 0 10px}.stats b{display:block;font:900 27px/1 Lond,Impact,sans-serif;color:#fff}
 .title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.1;color:#cfc6bb;font-size:16px}.title b{font:900 28px/1 Lond,Impact,sans-serif;color:var(--y)}
 #res p{margin:0 0 8px;font-size:16px;line-height:1.15;min-height:1.15em}#res .next{text-align:center;font-size:18px;margin:0 0 10px}.cd{font-variant-numeric:tabular-nums}#who{text-align:center}
+.links #yb{right:8px}#ready .body{padding:10px 20px calc(16px + env(safe-area-inset-bottom));text-align:center}#ready h2{white-space:nowrap;font:900 clamp(25px,8vw,31px)/1 Lond,Impact,sans-serif;color:var(--y);margin:4px 0 8px}#ready p{text-wrap:balance;margin-bottom:10px}#ready p b{color:var(--y)}#ready .go{margin-top:14px}
 .links #hwear,.links #rh{right:8px}.links #rp{left:8px}
 #past h2,#wear h2{font:900 clamp(28px,9vw,40px)/1 Lond,Impact,sans-serif;padding:16px 16px 2px}.sub{padding:0 16px 8px;font-size:17px;line-height:1.2;text-wrap:balance}
 #past .strips{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 10px;display:flex;flex-direction:column;gap:5px}#past{--ch:56px}
@@ -155,6 +156,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
     <div class="two solo" id="hb"><button class="go" id="start">Open today’s case</button><button class="go alt" id="hpast">Past cases</button></div>
   </div>
 </section>
+<section id="ready" hidden></section>
 <section id="play" hidden>
   <div id="top"><span></span><span id="lives"></span><span id="pts"></span></div>
   <div id="clues"></div>
@@ -342,13 +344,13 @@ function start(i){k=i;firsts=store.get();practice=firsts[i]!=null;const n=CASES[
     if(Array.isArray(o.groups)&&Array.isArray(o.order)&&o.order.length===3&&o.order.every(a=>a.length===n)){groups=o.groups;order=o.order;crossed=new Set(o.crossed)}}
   show('play');$('#play').classList.toggle('four',n>3);$('#top span').textContent=`Case ${i+1}`;tock(true);
   say(on?'Welcome back. The clock kept running.':Object.keys(firsts).length?'Tap two things that go together.':'Start with the first clue. <b>Tap the two things it ties together.</b>');board();act();clues();look();save()}
-const show=id=>['home','play','end','why','res','past','wear'].forEach(x=>$('#'+x).hidden=x!==id);
+const show=id=>['home','ready','play','end','why','res','past','wear'].forEach(x=>$('#'+x).hidden=x!==id);
 function fit(el,max){const w=el.clientWidth-36;el.querySelectorAll('span').forEach(s=>{if(s.classList.contains('s'))return;s.style.fontSize='100px';s.style.position='absolute';const z=w/s.getBoundingClientRect().width*100;s.style.position='';s.style.fontSize=Math.min(z,max)+'px'})}
 let prize=null;
 function win(){clock();shown=lives();prize=null;phase='end';firsts=store.get();practice=firsts[k]!=null;if(!practice){firsts[k]={l:shown,t:Math.floor(time),w:wrong,a:first};store.put(firsts);if(TEST)prize=days.add((days.get().last??-1)+1);else if(openedOn===k)prize=days.add(k);if(prize)dress(prize.id)}forget(k);render()}
 // after a case: today's, if it's still waiting, or your results, or more past cases
 const solved=i=>firsts[i]!=null,waiting=()=>daily()>=0&&!solved(daily());
-const onward=()=>k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>start(daily())]:['Past cases',()=>past()];
+const onward=()=>k===daily()?['My results',()=>results(k)]:waiting()?['Today’s case',()=>ready(daily(),()=>{phase='end';render()})]:['Past cases',()=>past()];
 const LINK='https://mushfichowdhury.github.io/curiosity-killed-the-cat/',touch=!!navigator.share&&matchMedia('(pointer:coarse)').matches,cats=l=>'🐈‍⬛'.repeat(l)+'👻'.repeat(9-l);
 // phones get their own share menu; everything else copies
 async function send(b,text){
@@ -369,12 +371,17 @@ function render(){
   $('#mr').onclick=()=>k===daily()?past(()=>{phase='end';render()}):results(k)}
 // the clues again, with what each phrase meant filled in
 let redo=()=>{};
+// the clock waits for Start, and so do the clues. A case already under way goes straight back in.
+function ready(i,back=home){firsts=store.get();if(!solved(i)&&saved.get()[i])return start(i);phase='ready';redo=()=>ready(i,back);show('ready');const n=CASES[i].w.length;
+  $('#ready').innerHTML=`<div id="cover"><span class="s">${dateOf(i)}</span><span>CASE ${i+1}</span></div><div class="cat" id="yc"></div><div class="links"><button id="yb">Back</button></div>
+  <div class="body"><h2>${['','','','Three','Four'][n]} suspects. One dead cat.</h2><p>Clues never name anyone. Work out who and what they mean, then tap the things that go together.</p><p><b>The clock starts when you do.</b></p><button class="go" id="yes">Start</button></div>`;
+  catSvg($('#yc'),{mood:'wide'});const cv=$('#ready #cover');fit(cv,Math.min(190,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.2-14-(wearing?16:0))/.9));$('#yb').onclick=back;$('#yes').onclick=()=>start(i)}
 function why(i,back){phase='why';redo=()=>why(i,back);show('why');const c=CASES[i],n=c.c.length;
   $('#why').innerHTML=`<h2>What the clues meant</h2><div class="strips">${c.c.map((x,j)=>`<p class="${j===n-1?'end':''}">${x.replace(/\{(.*?)\}/g,'<mark>$1</mark>')}</p>`).join('')}</div><div class="cat" id="wc"></div><div class="body"><button class="go" id="wb">Back</button></div>`;
   catSvg($('#wc'),{mood:'wide',lost:9-(firsts[i]?.l??9)});$('#wb').onclick=back}
 function past(back=home){phase='past';firsts=store.get();redo=()=>past(back);const open=saved.get(),top=TEST?CASES.length:Math.min(today(),CASES.length);show('past');
   $('#past').innerHTML=`<h2>Past cases</h2><p class="sub">Play any you missed. They don’t count towards your streak.</p><div class="strips">${[...Array(top).keys()].reverse().map(i=>{const f=firsts[i];return`<button class="${f?'done':''}" data-i="${i}"><b>${i+1}</b><span>${dateOf(i)}</span><em>${f?f.t!=null?mmss(f.t):left(f.l):open[i]?'Unfinished':'Play'}</em></button>`}).join('')}</div><div class="cat" id="pac"></div><div class="body"><button class="go" id="pab">Back</button></div>`;
-  catSvg($('#pac'),{mood:'wide'});$('#past .strips').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;solved(i)?results(i):start(i)}};$('#pab').onclick=back}
+  catSvg($('#pac'),{mood:'wide'});$('#past .strips').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;solved(i)?results(i):ready(i,()=>past(back))}};$('#pab').onclick=back}
 function closet(back=home){phase='wear';redo=()=>closet(back);show('wear');
   $('#wear').innerHTML=`<h2>Sirius’s outfits</h2><p class="sub">Solve the daily case several days in a row to earn them. Your best streak is ${days.best()}.</p><div class="tiles">${OUTFITS.map(x=>`<button data-id="${x.id}" class="${owned(x)?'':'locked'}" ${x.id===wearing?'aria-pressed="true"':''} ${owned(x)?'':'aria-disabled="true"'}><div class="cat"></div><b>${x.name}</b><small>${x.id===wearing?'Wearing it':owned(x)?'Put it on':`${x.days} days in a row`}</small></button>`).join('')}</div><div class="body flat"><button class="go" id="cb">Done</button></div>`;
   document.querySelectorAll('#wear .cat').forEach((e,j)=>catSvg(e,{mood:owned(OUTFITS[j])?'':'happy',wear:OUTFITS[j].id}));
@@ -389,7 +396,7 @@ function results(i=seen){phase='res';redo=()=>results(i);firsts=store.get();seen
   <p class="next">${waiting()?'Today’s case is waiting.':daily()<0?'More cases are on the way.':`Next case in <b class="cd">${untilNext()}</b>`}</p>
   <div class="two">${waiting()?`<button class="go" id="rt">Today’s case</button><button class="go alt" id="rs">${touch?'Share':'Copy'} my score</button>`:`<button class="go" id="rs">${touch?'Share':'Copy'} my score</button><button class="go alt" id="pic">${touch?'Share':'Save'} picture</button>`}</div></div>`;
   catSvg($('#rc'),{mood:'happy',lost:9-f.l});const cv=$('#res #cover');fit(cv,Math.min(150,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*2.3-14)/.9));
-  $('#rp').onclick=()=>past(()=>results(i));$('#rh').onclick=()=>why(i,()=>results(i));if(waiting())$('#rt').onclick=()=>start(daily());
+  $('#rp').onclick=()=>past(()=>results(i));$('#rh').onclick=()=>why(i,()=>results(i));if(waiting())$('#rt').onclick=()=>ready(daily(),()=>results(i));
   let cmp='';if(f.t!=null){bars(null,f,'');Promise.resolve(rank(i)).then(o=>{if(phase!=='res'||seen!==i)return;cmp=compare(o);$('#cmp').textContent=cmp;$('#who').textContent=gossip(o,i);bars(o&&o.bins?o:null,f,o&&o.bins?'':'Everyone else’s times can’t be loaded right now.')})}
   $('#rs').onclick=e=>send(e.currentTarget,brag(i,cmp));
   if(waiting())return;const file=picture(f,i).catch(()=>null);$('#pic').onclick=async e=>{const b=e.currentTarget,x=await file;if(!x)return b.textContent='Couldn’t make it';
@@ -445,7 +452,7 @@ async function demo(){
     await zz(3000)}}
 function home(){phase='home';firsts=store.get();redo=home;show('home');const n=daily(),new_=!Object.keys(firsts).length,on=waiting();
   $('#pitch').innerHTML=on?'Work out <b>who killed Sirius, with what and where.</b> Be quick: his nine lives slip away while you think.':n<0?'<b>No case today.</b> More are on the way. Until then, try one you missed.':`You solved today’s case. <b>Next one in <span class="cd">${untilNext()}</span></b>`;
-  const st=$('#start');st.textContent=on?new_?'Open today’s case':'Today’s case':n<0?'Past cases':'My results';st.onclick=()=>on?start(n):n<0?past():results(n);
+  const st=$('#start');st.textContent=on?new_?'Open today’s case':'Today’s case':n<0?'Past cases':'My results';st.onclick=()=>on?ready(n):n<0?past():results(n);
   const two=!new_&&n>=0;$('#hpast').hidden=!two;$('#hb').classList.toggle('solo',!two);$('#hpast').onclick=()=>past();$('#hwear').hidden=new_&&!TEST;$('#hwear').onclick=()=>closet();
   catSvg($('#hc'),{mood:'wide'});
   // the clue strip only takes the room its longest demo clue needs; the title gets the rest
@@ -464,7 +471,7 @@ document.fonts.ready.then(()=>phase==='home'?home():phase==='play'&&draw());
 const undone=Object.entries(saved.get()).filter(([i,o])=>CASES[i]&&o&&o.t0>0&&firsts[i]==null&&(+i===daily()||Date.now()-o.t0<36e5)).sort((a,b)=>b[1].t0-a[1].t0)[0];
 undone?start(+undone[0]):home();
 // countdown, and a fresh start screen when the day changes
-let dayWas=today();setInterval(()=>{if(today()!==dayWas){dayWas=today();if(['home','res','past'].includes(phase))home()}document.querySelectorAll('.cd').forEach(e=>e.textContent=untilNext())},1000);
+let dayWas=today();setInterval(()=>{if(today()!==dayWas){dayWas=today();if(['home','ready','res','past'].includes(phase))home()}document.querySelectorAll('.cd').forEach(e=>e.textContent=untilNext())},1000);
 /* Pet him. */
 const PURR=['Mrrp?','Prrrr…','Prrrrrrr…','Mew.','Okay, that’s enough.','Hsss!'],BUSY=['Mrrp?','Look at the clues!','I’m dying here!','Focus.','Hsss!'];
 document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.pet'),el=g&&g.closest('.cat');if(!el||el.closest('.tiles')||el.dataset.pet)return;
