@@ -402,29 +402,17 @@ function results(i=seen){phase='res';redo=()=>results(i);firsts=store.get();seen
   <div class="body"><div class="title"><b>${T[1]}</b><span>${T[2]}</span></div>${f.t!=null?'<div id="bars"></div><p id="who"></p>':''}
   <div class="stats"><div><b>${run}</b>${run===1?'day':'days'} in a row</div><div><b>${Math.max(days.best(),run)}</b>best streak</div><div><b>${avg}</b>average time</div></div>
   <p class="next">${waiting()?'Today’s case is waiting.':daily()<0?'More cases are on the way.':`Next case in <b class="cd">${untilNext()}</b>`}</p>
-  <div class="two">${waiting()?`<button class="go" id="rt">Today’s case</button><button class="go alt" id="rs">${touch?'Share':'Copy'} my score</button>`:`<button class="go" id="rs">${touch?'Share':'Copy'} my score</button><button class="go alt" id="pic">${touch?'Share':'Save'} picture</button>`}</div></div>`;
+  <div class="two"><button class="go alt" id="rx">Home</button><button class="go" id="rs">${touch?'Share':'Copy'} my score</button></div></div>`;
   catSvg($('#rc'),{mood:'happy',lost:9-f.l});const cv=$('#res #cover');fit(cv,Math.min(150,(cv.clientHeight-parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*2.3-14)/.9));
-  $('#rp').onclick=()=>past(()=>results(i));$('#rh').onclick=()=>why(i,()=>results(i));if(waiting())$('#rt').onclick=()=>ready(daily(),()=>results(i));
+  $('#rp').onclick=()=>past(()=>results(i));$('#rh').onclick=()=>why(i,()=>results(i));$('#rx').onclick=home;
   const got=Promise.resolve(f.t!=null?rank(i):null);let cmp='';if(f.t!=null){bars(null,f,'');got.then(o=>{if(phase!=='res'||seen!==i)return;cmp=compare(o);$('#cmp').textContent=cmp;$('#who').textContent=gossip(o,i);bars(o&&o.bins?o:null,f,o&&o.bins?'':'Everyone else’s times can’t be loaded right now.')})}
-  $('#rs').onclick=e=>send(e.currentTarget,brag(i,cmp));
-  if(waiting())return;const file=got.then(o=>picture(f,i,compare(o))).catch(()=>null);$('#pic').onclick=async e=>{const b=e.currentTarget,x=await file;if(!x)return b.textContent='Couldn’t make it';
-    if(touch&&navigator.canShare&&navigator.canShare({files:[x]}))try{return await navigator.share({files:[x]})}catch(e){if(e.name==='AbortError')return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}
+  $('#rs').onclick=e=>send(e.currentTarget,brag(i,cmp));}
 function bars(o,f,note){const e=$('#bars'),mine=f.t==null?-1:Math.min(9,Math.floor(f.t/30)),c=o?o.bins:Array(10).fill(0),top=Math.max(1,...c);
   e.innerHTML=`<div class="plot">${c.map((n,i)=>`<div class="bar${o&&i===mine?' me':''}" style="--v:${n/top}">${o&&i===mine?pip(1,1):''}</div>`).join('')}${note?`<p>${note}</p>`:''}</div><div class="axis">${[1,2,3,4].map(m=>`<span style="left:${m*20}%">${m} min</span>`).join('')}</div>`;
   if(o){e.setAttribute('role','img');e.setAttribute('aria-label',`Chart of how long ${o.players} ${o.players===1?'player':'players'} took. You took ${mmss(f.t)}. The typical time is ${mmss(o.mid)}.`)}}
 /* The title: three lines, all exactly the same width, each sized from its real ink edges. */
 function title(){const c=document.createElement('canvas').getContext('2d');c.font='900 100px Lond,Impact,sans-serif';
   return['WHO KILLED','SIRIUS','THE CAT?'].map(t=>{const m=c.measureText(t),l=-m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;return{t,l,w:r-l,up:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}})}
-// a result picture for posting; it never shows who did it
-async function picture(f,i,cmp){
-  await document.fonts.ready;const W=1080,H=1350,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;x.fillStyle='#ffc527';x.fillRect(0,0,W,H);x.fillStyle=K;
-  const w=640;let y=50;title().forEach(o=>{const z=w/o.w;x.font=`900 ${z*100}px Lond,Impact,sans-serif`;x.fillText(o.t,(W-w)/2-o.l*z,y+o.up*z);y+=o.h*z+14});
-  const img=async svg=>{const i=new Image;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();return i},d=document.createElement('div');
-  catSvg(d,{mood:'happy',lost:9-f.l});const hill=W*128/390,top=1000-hill;x.drawImage(await img(d.innerHTML.replace('viewBox="0 0 390 128"',`viewBox="0 -32 390 160" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${hill*1.25}"`)),0,top-hill/4,W,hill*1.25);
-  x.fillRect(0,998,W,H-998);x.textAlign='center';x.fillStyle='#ffc527';let z=150;do x.font=`900 ${z}px Lond,Impact,sans-serif`;while(x.measureText(headline(f)).width>W-120&&(z-=4));x.fillText(headline(f),W/2,1150);
-  x.fillStyle='#fff';x.font='400 56px Lond,Impact,sans-serif';x.fillText(boast(cmp)?`Case ${i+1}: ${boast(cmp).replace(/^Faster/,'faster')}`:f.t!=null?`Case ${i+1}: ${titleFor(f)[1]}`:`Case ${i+1}`,W/2,1230);x.font='600 34px Sofia,sans-serif';x.fillText(LINK.slice(8,-1),W/2,1300);
-  return new File([await new Promise(r=>cv.toBlob(r,'image/png'))],`curiosity-case-${i+1}.png`,{type:'image/png'})}
 /* The start-screen demo plays the real move: read a clue, work out what it means, tie the two together.
    It uses its own little case, so it never gives anything away. */
 const DEMO={col:[['Robin Hood','Mozart'],['Snowball','Banana'],['The Sahara','London']],

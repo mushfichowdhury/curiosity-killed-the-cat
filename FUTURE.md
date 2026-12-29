@@ -10,10 +10,9 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## If the new title stays
 
-The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab, link preview and shared picture already use it. If it's a keeper, rename the rest:
+The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab and link preview already use it. If it's a keeper, rename the rest:
 
 - [ ] The first line of the shared score, which still says "Curiosity Killed the Cat, case 7"
-- [ ] The file name of the shared picture (`curiosity-case-7.png`)
 - [ ] The heading in `README.md`
 - [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and sharing) and in `README.md`.
 - [ ] The Supabase project name (only visible to us)
@@ -50,7 +49,7 @@ Leave the `cktc-` names in the code alone. They're where players' progress is sa
 
 - [x] Sirius's face as the browser tab and home screen icon, and a picture when the link is shared
 - [x] A results screen, and what each clue meant after a solve
-- [x] A share menu on phones, and a picture of the result
+- [x] A share menu on phones
 - [ ] One fixed yarn color per suspect
 - [ ] A real video of the how-to-play demo, for sharing
 
