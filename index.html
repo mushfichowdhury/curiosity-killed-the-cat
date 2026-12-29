@@ -55,10 +55,6 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 #clues button:nth-child(odd){transform:rotate(.25deg)}#clues button:nth-child(even){transform:rotate(-.3deg)}
 #clues button.end{background:var(--k);color:var(--y);font-weight:700}
 #clues button.x{background:none;color:#6d5313;text-decoration:line-through;box-shadow:inset 0 0 0 2px #d9a31a}
-#clues button b{font-weight:750;color:#a3230f}
-#clues button.end b{color:var(--g)}
-#clues button.x b{color:inherit}
-
 #kb{padding:0 8px calc(8px + env(safe-area-inset-bottom))}
 #msg{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.15;padding:0 6px 4px;text-wrap:balance}
 #board{position:relative;height:calc(var(--n)*(var(--h) + 6px));--h:clamp(44px,6.9dvh,54px)}
@@ -74,9 +70,6 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 @keyframes pulse{to{box-shadow:0 0 0 4px #fff}}
 .act{display:grid;grid-template-columns:1fr 1.9fr;gap:6px;margin-top:10px}
 .act button{min-height:52px;border-radius:3px;font:900 23px/1 Lond,Impact,sans-serif;text-align:center}
-#hint{position:absolute;right:10px;bottom:calc(100% + 8px);min-width:84px;min-height:44px;padding:0 12px;box-shadow:0 0 0 4px var(--y);background:var(--k);color:#fff;border-radius:3px;font:900 21px/1 Lond,Impact,sans-serif;text-align:center}
-#hint small{display:block;font:600 14px/1.1 Sofia,sans-serif;margin-top:2px}
-#hint.arm{background:var(--r)}
 .act.solo{grid-template-columns:1fr}
 .act small{display:block;font:600 14px/1.1 Sofia,sans-serif;margin-top:2px}
 #side{background:var(--k2);color:#fff}
@@ -104,7 +97,7 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 @media(max-width:370px){#top{gap:7px;padding-left:10px;padding-right:10px;font-size:18px}#lives{gap:1px}#lives svg{width:19px;height:19px}}
 @media(max-width:350px){.chip{font-size:17px}.two .go{font-size:21px}.act button{font-size:20px}}
 @media(max-height:720px){#app{--ch:84px}#clues{gap:4px;padding-top:7px}#clues button{padding:6px 11px 7px;font-size:calc(18px*var(--q,1))}#msg{min-height:38px}#cover .s{font-size:25px}#home p{font-size:18px}}
-@media(max-height:620px){#app{--ch:46px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:58px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
+@media(max-height:620px){#app{--ch:38px}.act{margin-top:6px}#play #top{padding-top:6px}#pts{font-size:26px}#end .n{font-size:54px}#nine svg{width:24px;height:24px}#clues{gap:3px;padding:5px 10px 2px}#clues button{padding:4px 9px 5px;font-size:calc(17px*var(--q,1))}#msg{min-height:34px;font-size:16px}.act button{min-height:46px}#home p{font-size:17px;margin-bottom:7px}#end{--ch:72px}#home{--ch:58px}#dclue{font-size:17px;margin:6px 12px 2px;padding:6px 11px 7px;min-height:calc(2.4em + 13px)}#dmsg{min-height:29px;font-size:20px}#demo{height:98px;--h:44px;margin-bottom:8px}#home .go{margin-top:8px;min-height:50px}#end p{margin:4px 0 10px}}
 @media(min-height:820px){#app{--ch:138px}#clues button{font-size:calc(20px*var(--q,1));padding:10px 14px 11px}#clues{gap:7px}}
 </style>
 </head>
@@ -127,7 +120,6 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
   <div id="clues"></div>
   <div class="cat" id="pc"></div>
   <div class="body" id="kb">
-    <button id="hint"></button>
     <div id="msg" aria-live="polite"></div>
     <div id="board"></div>
     <div class="act"><button id="side"></button><button id="main"></button></div>
@@ -139,20 +131,20 @@ section{flex:1;display:flex;flex-direction:column;min-height:0}
 /* A case. w/t/p = suspects, weapons, places as [name on the chip, wording in the verdict].
    sol = weapon and place index for each suspect. kill = the guilty suspect.
    half = seconds for the draining part of the score to halve.
-   c = clues as [text, what it means]; the last one says where the cat was found.
+   c = clues; the last one says where the cat was found.
    Every case is checked by code (verify2.py): one solution, and no clue is filler. Never more than 4 suspects or 5 clues. */
 const CASES=[
 {lv:'easy',half:90,w:['Pinocchio','Isaac Newton','Van Gogh'],t:[['Guitar','a guitar'],['Cheese','some cheese'],['Feather','a feather']],p:[['The Pyramids','at the Pyramids'],['Paris','in Paris'],['The zoo','at the zoo']],
  sol:[[0,2],[2,1],[1,0]],kill:1,mix:[[1,2,0],[1,0,2],[0,2,1]],
- c:[['The one whose nose grows had the weapon with strings.','Pinocchio, with the guitar'],['The dairy product was in the land of the pharaohs.','Cheese, at the Pyramids'],['The scientist with the falling apple wasn’t in Egypt.','Newton was not at the Pyramids'],['The weapon with strings was nowhere near France.','The guitar was not in Paris'],['The cat was found in the city with the Eiffel Tower.','The cat was in Paris']]},
+ c:['The one whose nose grows had the weapon with strings.','The dairy product was in the land of the pharaohs.','The scientist with the falling apple wasn’t in Egypt.','The weapon with strings was nowhere near France.','The cat was found in the city with the Eiffel Tower.']},
 {lv:'medium',half:120,w:['Blackbeard','Zeus','Charlie Chaplin','Marie Curie'],t:[['Hair dryer','a hair dryer'],['Chopsticks','some chopsticks'],['Teapot','a teapot'],['Tuba','a tuba']],p:[['Antarctica','in Antarctica'],['Tokyo','in Tokyo'],['Buckingham Palace','at Buckingham Palace'],['The Grand Canyon','at the Grand Canyon']],
  sol:[[3,0],[1,3],[2,2],[0,1]],kill:2,mix:[[3,0,2,1],[2,0,3,1],[1,3,0,2]],
- c:[['The pirate was surrounded by penguins.','Blackbeard, in Antarctica'],['The weapon you plug in was in Japan.','Hair dryer, in Tokyo'],['The king of the Greek gods had the weapon you eat with.','Zeus, with the chopsticks'],['The silent movie star was at a royal palace.','Chaplin, at Buckingham Palace'],['The pirate wouldn’t touch tea.','Blackbeard did not have the teapot'],['The cat was found in London.','The cat was at Buckingham Palace']]},
+ c:['The pirate was surrounded by penguins.','The weapon you plug in was in Japan.','The king of the Greek gods had the weapon you eat with.','The silent movie star was at a royal palace.','The pirate wouldn’t touch tea.','The cat was found in London.']},
 {lv:'hard',half:150,w:['Genghis Khan','Florence Nightingale','Sherlock Holmes','The Tooth Fairy'],t:[['Violin','a violin'],['Rolling pin','a rolling pin'],['Pogo stick','a pogo stick'],['Lawn mower','a lawn mower']],p:[['Venice','in Venice'],['Mount Rushmore','at Mount Rushmore'],['The Great Wall','at the Great Wall'],['Niagara Falls','at Niagara Falls']],
  sol:[[2,3],[3,1],[1,2],[0,0]],kill:2,mix:[[2,0,3,1],[0,3,1,2],[1,0,3,2]],
- c:[['The two people who really existed were both in North America.','Genghis Khan and Nightingale were at Niagara Falls and Mount Rushmore, in some order'],['The detective was nowhere near Italy.','Sherlock was not in Venice'],['The Mongol conqueror was bouncing.','Genghis Khan, with the pogo stick'],['The weapon for cutting grass was under four giant stone faces.','Lawn mower, at Mount Rushmore'],['The detective left his violin at home.','Sherlock did not have the violin'],['The cat was found in China.','The cat was at the Great Wall']]}];
+ c:['The two people who really existed were both in North America.','The detective was nowhere near Italy.','The Mongol conqueror was bouncing.','The weapon for cutting grass was under four giant stone faces.','The detective left his violin at home.','The cat was found in China.']}];
 /* Score: 900 = nine lives. 15 seconds to read, then lives drain, fast at first and slower later. Never below one life. */
-const READ=15,HINT=50,WRONG=100,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-hints*HINT-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
+const READ=15,WRONG=100,points=()=>Math.max(100,Math.round(100+800*Math.pow(.5,Math.max(0,time-READ)/K_().half)-wrong*WRONG)),lives=()=>Math.ceil(points()/100);
 const store={get(){try{return JSON.parse(localStorage.getItem('cktc-first')||'{}')}catch(_){return{}}},put(o){try{localStorage.setItem('cktc-first',JSON.stringify(o))}catch(_){}}};
 let firsts=store.get();
 const YARN=['#ff5a41','#6cc0ff','#ff9ed6','#fff3dc','#b7a1ff','#6fdcc0'];
@@ -183,7 +175,7 @@ const pip=(on,bg)=>`<svg viewBox="-125 -155 250 255" aria-hidden="true">${on?`<p
 
 // ---- board ---------------------------------------------------------------
 /* groups: tied-together sets, each {0:suspect,1:weapon,2:place} with 2 or 3 filled. order[col][row] = which chip sits there */
-let k=0,groups=[],order=[],sel=null,mode='tie',acc=null,crossed=new Set,known=new Set,time=0,last=0,wrong=0,hints=0,phase='home',tied=false,fresh=null;
+let k=0,groups=[],order=[],sel=null,mode='tie',acc=null,crossed=new Set,time=0,last=0,wrong=0,phase='home',tied=false,fresh=null;
 const K_=()=>CASES[k],N=()=>K_().w.length,label=(c,i)=>c===0?K_().w[i]:c===1?K_().t[i][0]:K_().p[i][0];
 const size=g=>[0,1,2].filter(c=>g[c]!=null).length,of=(c,i)=>groups.find(g=>g[c]===i),full=()=>groups.filter(g=>size(g)===3);
 let final=0,practice=false;const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -205,11 +197,9 @@ function board(){
     s+=`<path class="yarn${fresh===g?' new':''}" pathLength="1" d="${d}" stroke="${g.col}" ${mode!=='tie'&&!(mode==='pick'?size(g)===3:g===acc)?'opacity=".3"':''}/>`}});
   el.querySelector('svg').innerHTML=s;fresh=null}
 function say(h){$('#msg').innerHTML=`<span>${h}</span>`}
-function clues(){$('#clues').innerHTML=K_().c.map((c,i)=>`<button data-i="${i}" aria-pressed="${crossed.has(i)}" class="${i===K_().c.length-1?'end ':''}${crossed.has(i)?'x':''}">${known.has(i)?`<b>${c[1]}</b>`:c[0]}</button>`).join('');squeeze()}
+function clues(){$('#clues').innerHTML=K_().c.map((c,i)=>`<button data-i="${i}" aria-pressed="${crossed.has(i)}" class="${i===K_().c.length-1?'end ':''}${crossed.has(i)?'x':''}">${c}</button>`).join('');squeeze()}
 function squeeze(){const e=$('#clues'),b=[...e.children],c=getComputedStyle(e),room=e.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);let q=1;const need=()=>b.reduce((a,p)=>a+p.offsetHeight,0)+(b.length-1)*parseFloat(c.gap);e.style.setProperty('--q',q);while(need()>room&&parseFloat(getComputedStyle(b[0]).fontSize)>13.7){q-=.02;e.style.setProperty('--q',q)}}
-let arming=0;function disarm(){clearTimeout(arming);arming=0;$('#hint').className='';$('#hint').innerHTML='Hint<small>−50 points</small>'}
-function askHint(){if(phase!=='play'||mode!=='tie')return;if(arming){disarm();return hint()}$('#hint').className='arm';$('#hint').innerHTML='Sure?<small>Tap again</small>';arming=setTimeout(disarm,3000)}
-function act(){const s=$('#side'),m=$('#main'),loose=mode==='tie'&&!(sel&&of(sel.c,sel.i));m.className='';m.disabled=false;disarm();$('#hint').hidden=mode!=='tie';s.hidden=loose;$('.act').classList.toggle('solo',loose);
+function act(){const s=$('#side'),m=$('#main'),loose=mode==='tie'&&!(sel&&of(sel.c,sel.i));m.className='';m.disabled=false;s.hidden=loose;$('.act').classList.toggle('solo',loose);
   if(mode==='confirm'){s.innerHTML='Back';m.textContent='Accuse';m.className='red'}
   else if(mode==='pick'){s.innerHTML='Back';m.textContent='Tap the guilty row';m.disabled=true}
   else{s.innerHTML='Cut loose';const f=full().length;m.disabled=!f;m.textContent=f?'I know who did it':'Tie up a full row first'}}
@@ -247,19 +237,12 @@ function main(){
 function side(){
   if(mode!=='tie'){back();return draw()}
   if(sel&&of(sel.c,sel.i)){const g=of(sel.c,sel.i);say(`<b>${label(sel.c,sel.i)}</b> is loose again.`);g[sel.c]=null;if(size(g)<2)groups=groups.filter(x=>x!==g);sel=null;return draw()}}
-function hint(){ // first explain a clue; once every clue is explained, tie one correct pair
-  const c=K_(),i=c.c.findIndex((_,j)=>!known.has(j)&&!crossed.has(j)),j=i<0?c.c.findIndex((_,x)=>!known.has(x)):i;sel=null;
-  if(j>=0){known.add(j);say('That clue now says what it means.');clues()}
-  else{const pairs=[];c.sol.forEach((s,w)=>pairs.push([[0,w],[1,s[0]]],[[0,w],[2,s[1]]]));const p=pairs.find(([a,b])=>{const g=of(...a);return!g||g[b[0]]!==b[1]});
-    if(!p)return say('Everything’s tied correctly. Go and accuse someone.');
-    tie({c:p[0][0],i:p[0][1]},{c:p[1][0],i:p[1][1]});align();say(`<b>${label(...p[0])}</b> goes with <b>${label(...p[1])}</b>.`)}
-  hints++;tock();draw()}
 let shown=9;
 const pips=(l,bg)=>[...Array(9).keys()].map(i=>pip(i<l,bg)).join('');
 function tock(force){const p=points(),l=lives();$('#pts').textContent=p;if(force||l!==shown){const fell=l<shown;shown=l;$('#lives').innerHTML=pips(l);$('#lives').setAttribute('aria-label',l+' lives left');if(fell&&!force&&!busy)look()}}
 let busy=false;
 setInterval(()=>{const t=performance.now();if(phase==='play'){if(last)time+=(t-last)/1000;tock()}last=t},200);
-function start(i){k=i;groups=[];order=CASES[i].mix.map(a=>[...a]);sel=null;mode='tie';acc=null;crossed=new Set;known=new Set;time=0;wrong=hints=0;last=0;busy=false;phase='play';tied=i>0;
+function start(i){k=i;groups=[];order=CASES[i].mix.map(a=>[...a]);sel=null;mode='tie';acc=null;crossed=new Set;time=0;wrong=0;last=0;busy=false;phase='play';tied=i>0;
   $('#home').hidden=$('#end').hidden=true;$('#play').hidden=false;$('#top span').textContent=`Case ${i+1}`;tock(true);
   say(i?`This one’s ${K_().lv}. Tap two things that go together.`:'Start with the first clue. Who is it? <b>Tap them, then tap their weapon.</b>');board();act();clues();look()}
 function fit(el,max){const w=el.clientWidth-36;el.querySelectorAll('span').forEach(s=>{if(s.classList.contains('s'))return;s.style.fontSize='100px';s.style.position='absolute';const z=w/s.getBoundingClientRect().width*100;s.style.position='';s.style.fontSize=Math.min(z,max)+'px'})}
@@ -267,10 +250,10 @@ function win(){final=points();shown=Math.ceil(final/100);phase='end';practice=fi
 function render(){
   $('#play').hidden=true;const done=Object.keys(firsts).length,sum=Object.values(firsts).reduce((a,b)=>a+b,0),E=$('#end'),c=K_(),s=c.sol[c.kill],T=c.t[s[0]][1].match(/^(a|an|some) (.+)$/),P=c.p[s[1]][1].match(/^(in the|at the|on the|in|at|on) (.+)$/);E.hidden=false;
   E.innerHTML=`<div id="cover"><span class="s">It was</span><span>${c.w[c.kill].toUpperCase()}</span><span class="s">${P[1]}</span><span>${P[2].toUpperCase()}</span><span class="s">with ${T[1]}</span><span>${T[2].toUpperCase()}</span></div>
-  <div class="cat" id="ec"></div><div class="body"><div class="n">${final}<small> of 900</small></div><div id="nine" aria-label="${shown} of 9 lives left">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first score, <b>${firsts[k]}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong||hints?`with ${[wrong&&`${wrong} wrong ${wrong===1?'accusation':'accusations'}`,hints&&`${hints} ${hints===1?'hint':'hints'}`].filter(Boolean).join(' and ')}`:'first try and no hints'}.`}${done>1&&!practice?` Total so far: <b>${sum}</b> of ${done*900}.`:''}</p>
+  <div class="cat" id="ec"></div><div class="body"><div class="n">${final}<small> of 900</small></div><div id="nine" aria-label="${shown} of 9 lives left">${pips(shown,1)}</div><p>${practice?`Practice run in ${mmss(time)}. Your first score, <b>${firsts[k]}</b>, is the one that counts.`:`Satisfaction brought him back in <b>${mmss(time)}</b>, ${wrong?`with ${wrong} wrong ${wrong===1?'accusation':'accusations'}`:'first try'}.`}${done>1&&!practice?` Total so far: <b>${sum}</b> of ${done*900}.`:''}</p>
   <div class="two"><button class="go" id="share">Copy my score</button><button class="go alt" id="next">${k<CASES.length-1?`Open case ${k+2}`:'Practice again'}</button></div></div>`;
   catSvg($('#ec'),{mood:'happy',lost:9-shown});const cv=$('#cover');fit(cv,Math.min(130,(cv.clientHeight-3*parseFloat(getComputedStyle(cv.querySelector('.s')).fontSize)*1.05-14)/3/.9));
-  $('#share').onclick=async e=>{const b=e.currentTarget,t=`Curiosity Killed the Cat, case ${k+1}\n${firsts[k]??final} of 900 points\n${'🐈‍⬛'.repeat(Math.ceil((firsts[k]??final)/100))}${'👻'.repeat(9-Math.ceil((firsts[k]??final)/100))}\nCan you beat it?`;let ok=true;
+  $('#share').onclick=async e=>{const b=e.currentTarget,t=`Curiosity Killed the Cat, case ${k+1}\n${firsts[k]??final} of 900 points\n${'🐈‍⬛'.repeat(Math.ceil((firsts[k]??final)/100))}${'👻'.repeat(9-Math.ceil((firsts[k]??final)/100))}\n${Math.ceil((firsts[k]??final)/100)} of 9 lives left\nCan you beat it?`;let ok=true;
     try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
     b.textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>b.textContent='Copy my score',1600)};
   $('#next').onclick=()=>start((k+1)%CASES.length)}
@@ -310,7 +293,7 @@ function home(){catSvg($('#hc'),{mood:'wide'});const h=$('#home h1'),w=h.clientW
   const ws=sp.map(s=>{s.style.setProperty('--s','100px');s.style.position='absolute';const x=s.getBoundingClientRect().width;s.style.position='';return x}),sz=ws.map(x=>w/x*100),z=Math.min(1,H/sz.reduce((a,b)=>a+b*.84,0));sp.forEach((s,i)=>s.style.setProperty('--s',sz[i]*z+'px'));demo()}
 $('#board').onclick=e=>{const b=e.target.closest('.chip');if(b)tap(+b.dataset.c,+b.dataset.i)};
 $('#clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;crossed.has(i)?crossed.delete(i):crossed.add(i);b.classList.toggle('x',crossed.has(i));b.setAttribute('aria-pressed',crossed.has(i))};
-$('#side').onclick=side;$('#hint').onclick=askHint;$('#main').onclick=main;$('#start').onclick=()=>start(0);
+$('#side').onclick=side;$('#main').onclick=main;$('#start').onclick=()=>start(0);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phase==='home')home();else if(phase==='end')render();else{board();squeeze();look()}},120)});
 document.fonts.ready.then(()=>phase==='home'&&home());home();
 </script>
