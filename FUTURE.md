@@ -2,7 +2,7 @@
 
 Unticked items aren't built yet. The game works fine as a single page for now, so pick these up when they're needed.
 
-**Decided:** this is a browser game only. There will never be an app. Cases don't get harder through the week: each day is one case, all at about the same difficulty.
+**Decided:** this is a browser game only. There will never be an app. Cases don't get harder through the week: each day is one case, all at about the same difficulty. No leaderboard: a chart shows how your time compares with everyone's.
 
 ## Before launch
 
@@ -13,15 +13,16 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 - [ ] **A new case every day.** Everyone gets the same case on the same date. Aim for the size of cases 2 and 5: four suspects and about two minutes. Decide which time zone the day rolls over in.
 - [ ] **Move the cases into their own file,** so adding one doesn't touch the game code.
 - [ ] **Check every new case automatically** before it goes in: exactly one solution, and no clue that can be ignored.
-- [ ] **Streaks and past cases.** Replaying an old case shouldn't extend a streak.
+- [x] **Streaks.** Counts days in a row with a case solved. Once the game is daily, only that day's case should count.
+- [ ] **Past cases,** which don't extend a streak.
+- [ ] **Outfits for Sirius,** unlocked by streaks, the way Krillion unlocks new characters.
 
 ## Competing
 
-- [ ] **Shared leaderboard,** ranked by lives left, then time. The Supabase database is ready for it.
-- [x] **"Better than 80% of players"** after a solve. Done, in Supabase (see `database.sql`).
+- [x] **"Faster than 84% of players"** and a chart of everyone's times, in Supabase (see `database.sql`).
+- [x] **Scored on time.** The nine lives show it running out. A wrong accusation adds 30 seconds.
 - [x] **Stop guessing from paying off.** Done: a wrong accusation costs two lives and doesn't say what was wrong.
-- [ ] **Friends leaderboard** with an invite link.
-- [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For a public leaderboard, the server should hold the answer, time the case and work out the score.
+- [ ] **Check scores on a server.** The answers and scoring are in the page today, so anyone reading the code can find the killer or fake a score. For comparisons people can trust, the server should hold the answer, time the case and work out the score.
 - [x] **Close the reload loophole.** Done: the clock runs from when a case is first opened, even if the page is reloaded or closed.
 - [ ] **Stop second attempts.** A private window or cleared browser data still gives someone a fresh first try. Only a server with sign-in can really stop that.
 
@@ -51,7 +52,7 @@ Looked up on 29 December 2026 from krillion.io's site code, [privacy policy](htt
 |---|---|---|
 | Pages | Next.js, React, Tailwind | The single page is enough for now |
 | Hosting | Vercel | GitHub Pages, until there is server code |
-| Database | Neon (Postgres) | Supabase, for the leaderboard |
+| Database | Neon (Postgres) | Supabase, for the chart of times |
 | Sign-in | Google through Firebase, optional | Supabase, optional |
 | Multiplayer | Cloudflare | Only if multiplayer happens |
 | Money | Stripe for purchases, Mediavine for ads | Nothing yet |

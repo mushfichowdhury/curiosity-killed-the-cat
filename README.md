@@ -4,7 +4,7 @@
 
 A murder mystery you solve with yarn. The clues never name anyone, so work out who each one means, then tie together the suspect, the weapon and the place.
 
-Sirius has nine lives, and they slip away while you think. Your score is how many he has left, and your time breaks ties.
+Sirius has nine lives, and they slip away while you think. You're scored on how fast you solve it, and you can see how your time compares with everyone else's.
 
 The whole game is `index.html`. The three pictures are the icons and the preview shown when the link is shared. There is nothing to install or build.
 
