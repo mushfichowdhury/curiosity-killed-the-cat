@@ -1,4 +1,4 @@
--- The database behind "Faster than 84% of players" and the chart of times (Supabase project: curiosity-killed-the-cat).
+-- The database behind "Faster than 84% of players" and the chart of times (on Supabase).
 -- Already applied. Kept here so it can be rebuilt.
 create table public.results (
   case_key text not null check (case_key ~ '^[a-z0-9-]{1,20}$'),

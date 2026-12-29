@@ -8,13 +8,11 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 - [ ] Decide whether to keep test mode (`?test`), which has the "Skip case" button. Regular players never see it.
 
-## If the new title stays
+## The name
 
-The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab, link preview and shared score already use it. If it's a keeper, rename the rest:
+The game used to be called "Curiosity Killed the Cat". Everything now says "Who Killed Sirius the Cat?", including the repo and the web address.
 
-- [ ] The heading in `README.md`
-- [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and saving scores) and in `README.md`.
-- [ ] The Supabase project name (only visible to us)
+- [ ] Rename the Supabase project to match (Project Settings, General). Only we can see that name, and nothing breaks either way.
 
 Leave the `cktc-` names in the code alone. They're where players' progress is saved, so changing them would wipe it.
 
