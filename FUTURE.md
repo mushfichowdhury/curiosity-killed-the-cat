@@ -10,9 +10,8 @@ Unticked items aren't built yet. The game works fine as a single page for now, s
 
 ## If the new title stays
 
-The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab and link preview already use it. If it's a keeper, rename the rest:
+The game is trying out the title "Who Killed Sirius the Cat?". The title art, browser tab, link preview and shared score already use it. If it's a keeper, rename the rest:
 
-- [ ] The first line of the shared score, which still says "Curiosity Killed the Cat, case 7"
 - [ ] The heading in `README.md`
 - [ ] The repo, which also changes the web address. Old links to the game would stop working, so do this before sharing it widely. The address is also written in `index.html` (link preview and saving scores) and in `README.md`.
 - [ ] The Supabase project name (only visible to us)
